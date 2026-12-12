@@ -1,12 +1,22 @@
-import { Download, RotateCcw } from 'lucide-react'
+import { Download, RotateCcw, CheckCircle2, Loader2, AlertCircle } from 'lucide-react'
 
 interface Props {
   url: string
   extension: string
   onReset: () => void
+  saveStatus: 'idle' | 'saving' | 'saved' | 'failed'
+  saveError: string
+  onRetrySave: () => void
 }
 
-export default function VideoPreview({ url, extension, onReset }: Props) {
+export default function VideoPreview({
+  url,
+  extension,
+  onReset,
+  saveStatus,
+  saveError,
+  onRetrySave,
+}: Props) {
   return (
     <div className="space-y-5">
       <video
@@ -15,6 +25,40 @@ export default function VideoPreview({ url, extension, onReset }: Props) {
         playsInline
         className="w-full max-h-[480px] rounded-xl bg-black"
       />
+
+      {saveStatus === 'saving' && (
+        <div className="flex items-center gap-2 text-sm text-zinc-400">
+          <Loader2 size={16} className="animate-spin" />
+          Saving to your library...
+        </div>
+      )}
+
+      {saveStatus === 'saved' && (
+        <div className="flex items-center gap-2 text-sm text-green-400">
+          <CheckCircle2 size={16} />
+          Saved to your local library
+        </div>
+      )}
+
+      {saveStatus === 'failed' && (
+        <div className="space-y-3 rounded-lg border border-red-500/20 bg-red-500/10 p-4">
+          <p className="flex items-center gap-2 text-sm text-red-400">
+            <AlertCircle size={16} />
+            {saveError}
+          </p>
+
+          <button
+            onClick={onRetrySave}
+            className="rounded-lg border border-zinc-700 px-4 py-2 text-sm"
+          >
+            Retry saving
+          </button>
+
+          <p className="text-xs text-zinc-400">
+            Download your recording before leaving this page.
+          </p>
+        </div>
+      )}
 
       <div className="flex flex-wrap gap-3">
         <a
@@ -27,7 +71,15 @@ export default function VideoPreview({ url, extension, onReset }: Props) {
         </a>
 
         <button
-          onClick={onReset}
+          disabled={saveStatus === 'saving'}
+          onClick={() => {
+            if (
+              saveStatus === 'failed' &&
+              !window.confirm('Recording is not saved. Start a new recording?')
+            ) return
+
+            onReset()
+          }}
           className="flex items-center gap-2 rounded-lg border border-zinc-700 px-5 py-3"
         >
           <RotateCcw size={18} />
@@ -37,4 +89,3 @@ export default function VideoPreview({ url, extension, onReset }: Props) {
     </div>
   )
 }
-
