@@ -4,13 +4,6 @@ A local-first screen recording and collaborative podcast platform built for crea
 
 Recly combines browser-based screen recording with a multi-participant podcast studio, individual media tracks, resumable uploads, and a multi-track video editor.
 
-## Live Demo
-
-- Screen Recorder: https://recly-psi.vercel.app
-- Repository: https://github.com/Akash504-ai/Loom-Clone
-
-The screen recorder is deployed publicly. The podcast studio is currently available through local development on the `feat/v2-podcast-studio` branch.
-
 ## Features
 
 ### Screen Recorder
