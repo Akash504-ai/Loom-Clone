@@ -148,7 +148,7 @@ export default function SharedRecordings({
               </p>
             )}
 
-            
+
 
               {tracks.length > 0 && (
                 <button
@@ -209,7 +209,7 @@ export default function SharedRecordings({
           </article>
         ))
       )}
-    
+
       {editor && (
         <PodcastEditor
           token={token}
