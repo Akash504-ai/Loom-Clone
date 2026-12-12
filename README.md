@@ -3,9 +3,7 @@
 <p align="center">
   <img src="./docs/assets/banner.svg" alt="Recly" width="100%">
 </p>
-
 <br>
-
 <p align="center">
   Open-source screen recording and podcast studio.<br>
   Local-first. Browser-native. Self-hostable.
