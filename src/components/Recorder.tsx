@@ -60,10 +60,10 @@ export default function Recorder() {
   })
 
   const selectClass =
-    'w-full rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-3 text-sm outline-none'
+    'w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-3 text-sm outline-none'
 
   return (
-    <section className="mx-auto w-full max-w-4xl rounded-2xl border border-zinc-800 bg-zinc-900/60 p-6 sm:p-8">
+    <section className="mx-auto w-full max-w-4xl rounded-2xl border border-[var(--border)] bg-[var(--surface)]/60 p-6 sm:p-8">
 
       {recorder.status === 'stopped' && recorder.videoUrl ? (
         <VideoPreview
@@ -93,20 +93,20 @@ export default function Recorder() {
                   {formatTime(recorder.seconds)}
                 </span>
 
-                <span className="text-sm capitalize text-zinc-400">
+                <span className="text-sm capitalize text-[var(--muted)]">
                   {recorder.status}
                 </span>
               </div>
             </div>
           ) : (
-            <div className="flex min-h-64 flex-col items-center justify-center rounded-xl border border-zinc-800 bg-zinc-950">
-              <Monitor size={48} className="mb-5 text-zinc-500" />
+            <div className="flex min-h-64 flex-col items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--background)]">
+              <Monitor size={48} className="mb-5 text-[var(--muted)]" />
 
               <h2 className="text-xl font-semibold">
                 Ready to record
               </h2>
 
-              <p className="mt-2 text-sm text-zinc-500">
+              <p className="mt-2 text-sm text-[var(--muted)]">
                 Screen, window or browser tab.
               </p>
             </div>
@@ -126,8 +126,8 @@ export default function Recorder() {
                     onClick={() => update(item.key, !options[item.key])}
                     className={`flex flex-col items-center gap-2 rounded-xl border p-4 ${
                       options[item.key]
-                        ? 'border-zinc-500 bg-zinc-800'
-                        : 'border-zinc-800 text-zinc-500'
+                        ? 'border-zinc-500 bg-[var(--surface-hover)]'
+                        : 'border-[var(--border)] text-[var(--muted)]'
                     }`}
                   >
                     <item.icon size={22} />
@@ -142,23 +142,23 @@ export default function Recorder() {
               <button
                 disabled={recorder.starting}
                 onClick={() => setSettingsOpen(!settingsOpen)}
-                className="mt-4 flex w-full items-center justify-between rounded-xl border border-zinc-800 p-4"
+                className="mt-4 flex w-full items-center justify-between rounded-xl border border-[var(--border)] p-4"
               >
                 <span className="flex items-center gap-2 text-sm">
                   <Settings2 size={18} />
                   Recording settings
                 </span>
 
-                <span className="text-xs text-zinc-500">
+                <span className="text-xs text-[var(--muted)]">
                   {options.quality} / {options.frameRate} FPS
                 </span>
               </button>
 
               {settingsOpen && (
-                <div className="mt-3 space-y-4 rounded-xl border border-zinc-800 p-4">
+                <div className="mt-3 space-y-4 rounded-xl border border-[var(--border)] p-4">
                   <div className="grid gap-4 sm:grid-cols-2">
                     <label className="space-y-2">
-                      <span className="text-xs text-zinc-400">
+                      <span className="text-xs text-[var(--muted)]">
                         Countdown
                       </span>
 
@@ -177,7 +177,7 @@ export default function Recorder() {
                       </select>
                     </label>
                     <label className="space-y-2">
-                      <span className="text-xs text-zinc-400">Resolution</span>
+                      <span className="text-xs text-[var(--muted)]">Resolution</span>
                       <select
                         className={selectClass}
                         value={options.quality}
@@ -192,7 +192,7 @@ export default function Recorder() {
                     </label>
 
                     <label className="space-y-2">
-                      <span className="text-xs text-zinc-400">Frame rate</span>
+                      <span className="text-xs text-[var(--muted)]">Frame rate</span>
                       <select
                         className={selectClass}
                         value={options.frameRate}
@@ -205,7 +205,7 @@ export default function Recorder() {
                     </label>
 
                     <label className="space-y-2">
-                      <span className="text-xs text-zinc-400">Microphone</span>
+                      <span className="text-xs text-[var(--muted)]">Microphone</span>
                       <select
                         className={selectClass}
                         value={options.microphoneId}
@@ -221,7 +221,7 @@ export default function Recorder() {
                     </label>
 
                     <label className="space-y-2">
-                      <span className="text-xs text-zinc-400">Camera</span>
+                      <span className="text-xs text-[var(--muted)]">Camera</span>
                       <select
                         className={selectClass}
                         value={options.cameraId}
@@ -249,7 +249,7 @@ export default function Recorder() {
                         )
                       }
                     }}
-                    className="rounded-lg border border-zinc-700 px-4 py-2 text-sm"
+                    className="rounded-lg border border-[var(--border)] px-4 py-2 text-sm"
                   >
                     Detect microphones and cameras
                   </button>
@@ -290,7 +290,7 @@ export default function Recorder() {
                       ? recorder.resume
                       : recorder.pause
                   }
-                  className="flex items-center gap-2 rounded-xl border border-zinc-700 px-5 py-3"
+                  className="flex items-center gap-2 rounded-xl border border-[var(--border)] px-5 py-3"
                 >
                   {recorder.status === 'paused' ? (
                     <><Play size={18} /> Resume</>
@@ -313,16 +313,16 @@ export default function Recorder() {
       )}
 
       {active && (
-        <div className="mt-5 flex flex-wrap justify-center gap-5 text-xs text-zinc-500">
+        <div className="mt-5 flex flex-wrap justify-center gap-5 text-xs text-[var(--muted)]">
           <span>
-            <kbd className="rounded border border-zinc-700 px-2 py-1">
+            <kbd className="rounded border border-[var(--border)] px-2 py-1">
               Alt + Shift + P
             </kbd>
             {' '}Pause / Resume
           </span>
 
           <span>
-            <kbd className="rounded border border-zinc-700 px-2 py-1">
+            <kbd className="rounded border border-[var(--border)] px-2 py-1">
               Alt + Shift + S
             </kbd>
             {' '}Stop
@@ -330,7 +330,7 @@ export default function Recorder() {
         </div>
       )}
 
-      <div className="mt-7 flex items-center justify-center gap-2 text-xs text-zinc-500">
+      <div className="mt-7 flex items-center justify-center gap-2 text-xs text-[var(--muted)]">
         <ShieldCheck size={15} />
         Your recordings never leave your device.
       </div>

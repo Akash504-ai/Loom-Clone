@@ -97,8 +97,8 @@ function RecordingPlayer({
       aria-label={recording.title}
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-5 backdrop-blur-sm"
     >
-      <div className="w-full max-w-5xl overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-950">
-        <div className="flex items-center justify-between gap-4 border-b border-zinc-800 p-5">
+      <div className="w-full max-w-5xl overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--background)]">
+        <div className="flex items-center justify-between gap-4 border-b border-[var(--border)] p-5">
           <h2 className="truncate font-medium">{recording.title}</h2>
 
           <button onClick={onClose} aria-label="Close player">
@@ -117,7 +117,7 @@ function RecordingPlayer({
         )}
 
         <div className="flex items-center justify-between p-5">
-          <p className="text-sm text-zinc-500">
+          <p className="text-sm text-[var(--muted)]">
             {formatTime(recording.duration)} / {formatBytes(recording.size)}
           </p>
 
@@ -191,7 +191,7 @@ export default function Library() {
           My recordings
         </h1>
 
-        <p className="mt-2 text-sm text-zinc-500">
+        <p className="mt-2 text-sm text-[var(--muted)]">
           {recordings.length} recordings stored on this device.
         </p>
       </div>
@@ -199,8 +199,8 @@ export default function Library() {
       <StorageUsage totalBytes={totalBytes} />
 
       <div className="flex flex-wrap items-center gap-3">
-        <div className="flex min-w-48 flex-1 items-center gap-3 rounded-lg border border-zinc-800 bg-zinc-900 px-4 py-3">
-          <Search size={18} className="text-zinc-500" />
+        <div className="flex min-w-48 flex-1 items-center gap-3 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-4 py-3">
+          <Search size={18} className="text-[var(--muted)]" />
 
           <input
             value={search}
@@ -213,7 +213,7 @@ export default function Library() {
         <select
           value={sort}
           onChange={event => setSort(event.target.value)}
-          className="rounded-lg border border-zinc-800 bg-zinc-900 px-4 py-3 text-sm"
+          className="rounded-lg border border-[var(--border)] bg-[var(--surface)] px-4 py-3 text-sm"
         >
           <option value="newest">Newest first</option>
           <option value="oldest">Oldest first</option>
@@ -230,17 +230,17 @@ export default function Library() {
 
       {loading ? (
         <div className="flex justify-center py-20">
-          <Loader2 className="animate-spin text-zinc-500" />
+          <Loader2 className="animate-spin text-[var(--muted)]" />
         </div>
       ) : filtered.length === 0 ? (
-        <div className="flex min-h-80 flex-col items-center justify-center rounded-xl border border-dashed border-zinc-800">
-          <Film size={42} className="mb-4 text-zinc-600" />
+        <div className="flex min-h-80 flex-col items-center justify-center rounded-xl border border-dashed border-[var(--border)]">
+          <Film size={42} className="mb-4 text-[var(--muted)]" />
 
           <h2 className="font-medium">
             {search ? 'No matching recordings' : 'No recordings yet'}
           </h2>
 
-          <p className="mt-2 text-sm text-zinc-500">
+          <p className="mt-2 text-sm text-[var(--muted)]">
             {search
               ? 'Try a different search.'
               : 'Your recordings will automatically appear here.'}
@@ -251,7 +251,7 @@ export default function Library() {
           {filtered.map(recording => (
             <article
               key={recording.id}
-              className="overflow-hidden rounded-xl border border-zinc-800 bg-zinc-900/50"
+              className="overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface)]"
             >
               <button
                 onClick={() => setSelected(recording)}
@@ -269,21 +269,21 @@ export default function Library() {
                   {recording.title}
                 </h3>
 
-                <div className="flex items-center gap-2 text-xs text-zinc-500">
+                <div className="flex items-center gap-2 text-xs text-[var(--muted)]">
                   <Video size={14} />
                   {formatTime(recording.duration)}
                   <span>/</span>
                   {formatBytes(recording.size)}
                 </div>
 
-                <p className="text-xs text-zinc-500">
+                <p className="text-xs text-[var(--muted)]">
                   {new Date(recording.createdAt).toLocaleString()}
                 </p>
 
-                <div className="flex gap-2 border-t border-zinc-800 pt-3">
+                <div className="flex gap-2 border-t border-[var(--border)] pt-3">
                   <button
                     onClick={() => setSelected(recording)}
-                    className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-zinc-800 px-3 py-2 text-xs"
+                    className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-[var(--surface-hover)] px-3 py-2 text-xs"
                   >
                     <Play size={14} />
                     Play
@@ -293,7 +293,7 @@ export default function Library() {
                     onClick={() => setEditing(recording)}
                     title="Edit video"
                     aria-label="Edit video"
-                    className="rounded-lg border border-zinc-800 p-2 text-violet-400"
+                    className="rounded-lg border border-[var(--border)] p-2 text-[#8b6bff]"
                   >
                     <Scissors size={16} />
                   </button>
@@ -302,7 +302,7 @@ export default function Library() {
                     onClick={() => downloadRecording(recording)}
                     title="Download"
                     aria-label="Download"
-                    className="rounded-lg border border-zinc-800 p-2"
+                    className="rounded-lg border border-[var(--border)] p-2"
                   >
                     <Download size={16} />
                   </button>
@@ -311,7 +311,7 @@ export default function Library() {
                     onClick={() => void rename(recording)}
                     title="Rename"
                     aria-label="Rename"
-                    className="rounded-lg border border-zinc-800 p-2"
+                    className="rounded-lg border border-[var(--border)] p-2"
                   >
                     <Pencil size={16} />
                   </button>
@@ -320,7 +320,7 @@ export default function Library() {
                     onClick={() => void remove(recording)}
                     title="Delete"
                     aria-label="Delete"
-                    className="rounded-lg border border-zinc-800 p-2 text-red-400"
+                    className="rounded-lg border border-[var(--border)] p-2 text-red-400"
                   >
                     <Trash2 size={16} />
                   </button>

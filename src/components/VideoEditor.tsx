@@ -136,7 +136,7 @@ export default function VideoEditor({ recording, onClose }: Props) {
 
   const locked = processing || saving
   const selectClass =
-    'w-full rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-3 text-sm'
+    'w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-3 text-sm'
 
   return (
     <div
@@ -145,13 +145,13 @@ export default function VideoEditor({ recording, onClose }: Props) {
       aria-label="Video editor"
       className="fixed inset-0 z-50 overflow-y-auto bg-black/85 p-4 backdrop-blur-sm"
     >
-      <div className="mx-auto my-4 max-w-6xl overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-950">
-        <header className="flex items-center justify-between border-b border-zinc-800 p-5">
+      <div className="mx-auto my-4 max-w-6xl overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--background)]">
+        <header className="flex items-center justify-between border-b border-[var(--border)] p-5">
           <div className="flex min-w-0 items-center gap-3">
-            <Scissors size={22} className="shrink-0 text-violet-400" />
+            <Scissors size={22} className="shrink-0 text-[#8b6bff]" />
             <div className="min-w-0">
               <h2 className="font-semibold">Video editor</h2>
-              <p className="truncate text-xs text-zinc-500">
+              <p className="truncate text-xs text-[var(--muted)]">
                 {recording.title}
               </p>
             </div>
@@ -216,7 +216,7 @@ export default function VideoEditor({ recording, onClose }: Props) {
               <button
                 disabled={locked}
                 onClick={() => void previewSelection()}
-                className="flex items-center gap-2 rounded-lg bg-zinc-800 px-4 py-3 text-sm"
+                className="flex items-center gap-2 rounded-lg bg-[var(--surface-hover)] px-4 py-3 text-sm"
               >
                 <Play size={16} />
                 Preview selection
@@ -225,7 +225,7 @@ export default function VideoEditor({ recording, onClose }: Props) {
               <button
                 disabled={locked}
                 onClick={reset}
-                className="flex items-center gap-2 rounded-lg border border-zinc-800 px-4 py-3 text-sm"
+                className="flex items-center gap-2 rounded-lg border border-[var(--border)] px-4 py-3 text-sm"
               >
                 <RotateCcw size={16} />
                 Reset trim
@@ -233,11 +233,11 @@ export default function VideoEditor({ recording, onClose }: Props) {
             </div>
           </div>
 
-          <aside className="space-y-5 rounded-xl border border-zinc-800 bg-zinc-900/50 p-5">
+          <aside className="space-y-5 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5">
             <h3 className="font-medium">Export settings</h3>
 
             <label className="block space-y-2">
-              <span className="text-xs text-zinc-400">Format</span>
+              <span className="text-xs text-[var(--muted)]">Format</span>
               <select
                 className={selectClass}
                 value={format}
@@ -253,7 +253,7 @@ export default function VideoEditor({ recording, onClose }: Props) {
             </label>
 
             <label className="block space-y-2">
-              <span className="text-xs text-zinc-400">Quality</span>
+              <span className="text-xs text-[var(--muted)]">Quality</span>
               <select
                 className={selectClass}
                 value={quality}
@@ -269,13 +269,13 @@ export default function VideoEditor({ recording, onClose }: Props) {
               </select>
             </label>
 
-            <div className="space-y-3 rounded-lg bg-zinc-950 p-4 text-xs">
+            <div className="space-y-3 rounded-lg bg-[var(--background)] p-4 text-xs">
               <div className="flex justify-between">
-                <span className="text-zinc-500">Original size</span>
+                <span className="text-[var(--muted)]">Original size</span>
                 <span>{formatBytes(recording.size)}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-zinc-500">Clip duration</span>
+                <span className="text-[var(--muted)]">Clip duration</span>
                 <span>{(end - start).toFixed(1)}s</span>
               </div>
             </div>
@@ -283,7 +283,7 @@ export default function VideoEditor({ recording, onClose }: Props) {
             <button
               disabled={locked || end <= start}
               onClick={() => void processVideo()}
-              className="flex w-full items-center justify-center gap-2 rounded-lg bg-violet-600 px-4 py-3 text-sm font-medium"
+              className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#7c5cfc] px-4 py-3 text-sm font-medium"
             >
               {processing
                 ? <Loader2 size={17} className="animate-spin" />
@@ -293,20 +293,20 @@ export default function VideoEditor({ recording, onClose }: Props) {
 
             {processing && (
               <div className="space-y-3">
-                <div className="h-2 overflow-hidden rounded-full bg-zinc-800">
+                <div className="h-2 overflow-hidden rounded-full bg-[var(--surface-hover)]">
                   <div
                     className="h-full bg-violet-500 transition-all"
                     style={{ width: `${progress}%` }}
                   />
                 </div>
 
-                <p className="text-center text-xs text-zinc-400">
+                <p className="text-center text-xs text-[var(--muted)]">
                   {progress === 0 ? 'Preparing export...' : `${progress}% processed`}
                 </p>
 
                 <button
                   onClick={cancelExport}
-                  className="w-full rounded-lg border border-zinc-700 py-2 text-xs"
+                  className="w-full rounded-lg border border-[var(--border)] py-2 text-xs"
                 >
                   Cancel export
                 </button>
@@ -320,7 +320,7 @@ export default function VideoEditor({ recording, onClose }: Props) {
             )}
 
             {result && resultUrl && (
-              <div className="space-y-3 border-t border-zinc-800 pt-5">
+              <div className="space-y-3 border-t border-[var(--border)] pt-5">
                 <p className="flex items-center gap-2 text-sm text-green-400">
                   <CheckCircle2 size={16} />
                   Export complete
@@ -333,7 +333,7 @@ export default function VideoEditor({ recording, onClose }: Props) {
                   className="w-full rounded-lg bg-black"
                 />
 
-                <p className="text-xs text-zinc-400">
+                <p className="text-xs text-[var(--muted)]">
                   Output size: {formatBytes(result.size)}
                 </p>
 
@@ -349,7 +349,7 @@ export default function VideoEditor({ recording, onClose }: Props) {
                 <button
                   disabled={saved || saving}
                   onClick={() => void saveCopy()}
-                  className="flex w-full items-center justify-center gap-2 rounded-lg border border-zinc-700 px-4 py-3 text-sm"
+                  className="flex w-full items-center justify-center gap-2 rounded-lg border border-[var(--border)] px-4 py-3 text-sm"
                 >
                   <Save size={17} />
                   {saved ? 'Saved to library' : saving ? 'Saving...' : 'Save as new recording'}
@@ -357,7 +357,7 @@ export default function VideoEditor({ recording, onClose }: Props) {
               </div>
             )}
 
-            <p className="text-xs text-zinc-500">
+            <p className="text-xs text-[var(--muted)]">
               Processed locally. Your original recording remains unchanged.
             </p>
           </aside>

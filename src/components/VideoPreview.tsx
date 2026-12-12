@@ -27,7 +27,7 @@ export default function VideoPreview({
       />
 
       {saveStatus === 'saving' && (
-        <div className="flex items-center gap-2 text-sm text-zinc-400">
+        <div className="flex items-center gap-2 text-sm text-[var(--muted)]">
           <Loader2 size={16} className="animate-spin" />
           Saving to your library...
         </div>
@@ -49,12 +49,12 @@ export default function VideoPreview({
 
           <button
             onClick={onRetrySave}
-            className="rounded-lg border border-zinc-700 px-4 py-2 text-sm"
+            className="rounded-lg border border-[var(--border)] px-4 py-2 text-sm"
           >
             Retry saving
           </button>
 
-          <p className="text-xs text-zinc-400">
+          <p className="text-xs text-[var(--muted)]">
             Download your recording before leaving this page.
           </p>
         </div>
@@ -80,7 +80,7 @@ export default function VideoPreview({
 
             onReset()
           }}
-          className="flex items-center gap-2 rounded-lg border border-zinc-700 px-5 py-3"
+          className="flex items-center gap-2 rounded-lg border border-[var(--border)] px-5 py-3"
         >
           <RotateCcw size={18} />
           New recording
