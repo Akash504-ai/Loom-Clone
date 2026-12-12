@@ -1,3 +1,4 @@
+import { Mic } from 'lucide-react'
 import {
   LayoutDashboard,
   LibraryBig,
@@ -23,6 +24,7 @@ interface Props {
 }
 
 const navigation = [
+  { id: 'podcast', label: 'Podcast Studio', icon: Mic },
   { id: 'overview', label: 'Overview', icon: LayoutDashboard },
   { id: 'recorder', label: 'Recorder', icon: Video },
   { id: 'library', label: 'My recordings', icon: LibraryBig },

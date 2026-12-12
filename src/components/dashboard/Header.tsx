@@ -12,6 +12,7 @@ const titles: Record<DashboardPage, string> = {
   overview: 'Overview',
   recorder: 'Recorder',
   library: 'My recordings',
+  podcast: 'Podcast Studio',
   settings: 'Settings',
 }
 

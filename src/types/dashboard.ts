@@ -2,6 +2,6 @@ export type DashboardPage =
   | 'overview'
   | 'recorder'
   | 'library'
-  | 'settings'
+  | 'settings' | 'podcast'
 
 export type Theme = 'light' | 'dark'

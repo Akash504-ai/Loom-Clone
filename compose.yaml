@@ -1,0 +1,21 @@
+﻿services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: recly-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: recly
+      POSTGRES_PASSWORD: recly_local_dev
+      POSTGRES_DB: recly
+    ports:
+      - "127.0.0.1:5435:5432"
+    volumes:
+      - recly_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U recly -d recly"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  recly_postgres_data:

@@ -1,3 +1,4 @@
+import PodcastDashboard from './components/podcast/PodcastDashboard'
 import PWAUpdate from './components/PWAUpdate'
 import { useOnlineStatus } from './hooks/useOnlineStatus'
 import { useEffect, useState } from 'react'
@@ -16,7 +17,7 @@ import type { DashboardPage, Theme } from './types/dashboard'
 
 export default function App() {
   const online = useOnlineStatus()
-  const [page, setPage] = useState<DashboardPage>('overview')
+  const [page, setPage] = useState<DashboardPage>(() => new URLSearchParams(window.location.search).has('room') ? 'podcast' : 'overview')
   const [mobileOpen, setMobileOpen] = useState(false)
 
   const [theme, setTheme] = useLocalStorage<Theme>('recly-theme', 'dark')
@@ -60,6 +61,7 @@ export default function App() {
         )}
 
         <main className="mx-auto max-w-[1440px] px-4 py-7 sm:px-8 sm:py-10">
+          {page === 'podcast' && <PodcastDashboard />}
           {page === 'overview' && <Overview onNavigate={navigate} />}
 
           <div hidden={page !== 'recorder'}>
