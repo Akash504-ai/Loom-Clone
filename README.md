@@ -3,8 +3,9 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Akash504-ai/Loom-Clone/releases"><img alt="Version" src="https://img.shields.io/badge/version-2.0.0--beta.1-18181b?style=flat-square" /></a>
-  <a href="https://github.com/Akash504-ai/Loom-Clone/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/Akash504-ai/Loom-Clone?style=flat-square&color=18181b" /></a>
+  <a href="./LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-18181b?style=flat-square" /></a>
+  <a href="https://github.com/Akash504-ai/Recly/releases"><img alt="Version" src="https://img.shields.io/badge/version-2.0.0--beta.1-18181b?style=flat-square" /></a>
+  <a href="https://github.com/Akash504-ai/Recly/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/Akash504-ai/Loom-Clone?style=flat-square&color=18181b" /></a>
   <a href="https://recly-psi.vercel.app"><img alt="Live demo" src="https://img.shields.io/badge/demo-live-ef4444?style=flat-square" /></a>
   <a href="https://x.com/akashsantra999"><img alt="Follow on X" src="https://img.shields.io/badge/follow-@akashsantra999-18181b?style=flat-square&logo=x" /></a>
 </p>
@@ -32,7 +33,7 @@ No desktop application. No installation required. Your original recordings stay 
 
 The screen recorder is available at **[recly-psi.vercel.app](https://recly-psi.vercel.app)**.
 
-The podcast studio is available on the [`feat/v2-podcast-studio`](https://github.com/Akash504-ai/Loom-Clone/tree/feat/v2-podcast-studio) branch and can be run locally.
+The podcast studio is available on the [`feat/v2-podcast-studio`](https://github.com/Akash504-ai/Recly/tree/feat/v2-podcast-studio) branch and can be run locally.
 
 ## How it works
 
@@ -49,7 +50,7 @@ React, TypeScript, Vite, Tailwind CSS, Node.js, Express, WebRTC, Socket.IO, Post
 Requires Node.js 24+, Docker, FFmpeg and FFprobe.
 
 ```bash
-git clone https://github.com/Akash504-ai/Loom-Clone.git
+git clone https://github.com/Akash504-ai/Recly.git
 cd Loom-Clone
 git checkout feat/v2-podcast-studio
 
@@ -93,6 +94,21 @@ Open **http://localhost:5173**.
 The screen recorder is deployed publicly. The podcast studio is a locally tested beta with working multi-participant recording, track sharing, editing and combined video export.
 
 Production deployment, extended recording stress tests and additional reliability improvements are documented in the [roadmap](./ROADMAP.md).
+
+## Contributing
+
+Contributions are welcome. Whether you are fixing a bug, improving documentation or working on a new feature, start with the [contribution guidelines](./CONTRIBUTING.md).
+
+- [Open an issue](https://github.com/Akash504-ai/Recly/issues/new/choose)
+- [Discussions](https://github.com/Akash504-ai/Recly/discussions)
+- [Code of Conduct](./CODE_OF_CONDUCT.md)
+- [Security Policy](./SECURITY.md)
+- [Support](./SUPPORT.md)
+- [Changelog](./CHANGELOG.md)
+
+## License
+
+Recly is licensed under the [MIT License](./LICENSE).
 
 ## Author
 
