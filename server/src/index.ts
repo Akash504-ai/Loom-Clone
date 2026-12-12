@@ -19,6 +19,7 @@ import { trackRouter } from './routes/uploads/track.routes.js'
 import { registerSignaling, synchronizeRoom } from './socket/signaling.js'
 import { expireRooms } from './services/room.service.js'
 import { exportRouter } from './routes/export/export.routes.js'
+import { previewRouter } from './routes/export/preview.routes.js'
 import { startExportWorker } from './services/export/worker.js'
 
 const app = express()
@@ -31,8 +32,8 @@ app.use(helmet())
 app.use(cors({
   origin: env.CLIENT_URL,
   methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'],
-  allowedHeaders: ['Content-Type', 'Authorization', 'X-Chunk-Checksum'],
-  exposedHeaders: ['Content-Disposition', 'Content-Length'],
+  allowedHeaders: ['Content-Type', 'Authorization', 'X-Chunk-Checksum', 'Range'],
+  exposedHeaders: ['Content-Disposition', 'Content-Length', 'Content-Range', 'Accept-Ranges'],
 }))
 
 app.use(express.json({ limit: '64kb' }))
@@ -87,6 +88,7 @@ app.use('/api/ice', iceRouter)
 app.use('/api/uploads', uploadRouter)
 app.use('/api/tracks', trackRouter)
 app.use('/api/exports', exportRouter)
+app.use('/api/preview', previewRouter)
 
 app.use('/api/rooms', (req, res, next) => {
   if (req.method !== 'GET') {

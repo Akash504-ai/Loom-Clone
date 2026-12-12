@@ -6,7 +6,7 @@ import {
 } from 'react'
 
 import { uploadRecording } from '../../lib/podcast/transfer/uploader'
-import { getTransferSession } from '../../lib/podcast/session'
+import { recoverTransferSession } from '../../lib/podcast/recoverTransferSession'
 
 import type {
   TransferProgress,
@@ -29,16 +29,6 @@ export function useTrackTransfer(track: LocalPodcastRecording) {
 
     setError('')
 
-    const session = getTransferSession(
-      track.roomId,
-      track.participantId,
-    )
-
-    if (!session) {
-      setError('Original session access is unavailable.')
-      return
-    }
-
     const controller = new AbortController()
 
     controllerRef.current = controller
@@ -47,6 +37,18 @@ export function useTrackTransfer(track: LocalPodcastRecording) {
     setPaused(false)
 
     try {
+      const session = await recoverTransferSession(
+        track.roomId,
+        track.participantId,
+        true,
+      )
+
+      if (controller.signal.aborted) return
+
+      if (!session) {
+        throw new Error('Original session access is unavailable.')
+      }
+
       await uploadRecording({
         trackId: track.id,
         token: session.token,

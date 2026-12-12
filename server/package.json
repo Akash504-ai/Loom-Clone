@@ -19,7 +19,8 @@
     "test:upload": "tsx tests/upload.test.ts",
     "test:export-layout": "tsx tests/export-layout.test.ts",
     "test:export-media": "tsx tests/export-media.test.ts",
-    "test:export-api": "tsx tests/export-api.test.ts"
+    "test:export-api": "tsx tests/export-api.test.ts",
+    "test:preview-range": "tsx tests/preview-range.test.ts"
   },
   "keywords": [],
   "author": "",

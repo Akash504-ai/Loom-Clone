@@ -1,3 +1,4 @@
+import { PodcastEditor } from '../editor/PodcastEditor'
 import { useState, useRef, useEffect } from 'react'
 
 import {
@@ -24,6 +25,12 @@ export default function SharedRecordings({
   title,
 }: Props) {
   const library = useSharedRecordings(token)
+
+  const [editor, setEditor] = useState<{
+    recordingId: string
+    tracks: SharedTrack[]
+  } | null>(null)
+
 
   const [busy, setBusy] = useState('')
   const [error, setError] = useState('')
@@ -141,7 +148,22 @@ export default function SharedRecordings({
               </p>
             )}
 
-            {tracks.map(track => (
+            
+
+              {tracks.length > 0 && (
+                <button
+                  type="button"
+                  onClick={() => setEditor({
+                    recordingId: recording.id,
+                    tracks,
+                  })}
+                  className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white"
+                >
+                  Open Podcast Editor
+                </button>
+              )}
+
+              {tracks.map(track => (
               <div
                 key={track.id}
                 className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-[var(--surface-hover)] p-4"
@@ -186,6 +208,20 @@ export default function SharedRecordings({
             ))}
           </article>
         ))
+      )}
+    
+      {editor && (
+        <PodcastEditor
+          token={token}
+          recordingId={editor.recordingId}
+          title={title}
+          tracks={
+            library.recordings.find(
+              item => item.recording.id === editor.recordingId,
+            )?.tracks ?? editor.tracks
+          }
+          onClose={() => setEditor(null)}
+        />
       )}
     </section>
   )

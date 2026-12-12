@@ -20,6 +20,8 @@ export const createExportSchema = z.object({
 
   primaryTrackId: z.uuid().optional(),
 
+  fit: z.enum(['fit', 'fill']).default('fit'),
+
   resolution: z.enum([
     '720p',
     '1080p',

@@ -72,8 +72,13 @@ export function buildExportCommand(
         `[${index}:v:0]trim=start=${skip}`,
         'setpts=PTS-STARTPTS',
         'fps=30',
-        `scale=${tile.width}:${tile.height}:force_original_aspect_ratio=decrease:force_divisible_by=2`,
-        `pad=${tile.width}:${tile.height}:(ow-iw)/2:(oh-ih)/2:color=black`,
+        ...(settings.fit === 'fill' ? [
+          `scale=${tile.width}:${tile.height}:force_original_aspect_ratio=increase:force_divisible_by=2`,
+          `crop=${tile.width}:${tile.height}`,
+        ] : [
+          `scale=${tile.width}:${tile.height}:force_original_aspect_ratio=decrease:force_divisible_by=2`,
+          `pad=${tile.width}:${tile.height}:(ow-iw)/2:(oh-ih)/2:color=black`,
+        ]),
         'setsar=1',
         'format=yuv420p',
         `tpad=start_duration=${delay}:start_mode=add:stop_duration=${timelineEnd}:stop_mode=add:color=black`,

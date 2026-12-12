@@ -197,6 +197,18 @@ try {
     })
   })
 
+  await test('Fit layout export', async () => {
+    await render('fit', [host, guest], {
+      fit: 'fit',
+    })
+  })
+
+  await test('Fill layout export', async () => {
+    await render('fill', [host, guest], {
+      fit: 'fill',
+    })
+  })
+
   await test('Positive synchronization offset', async () => {
     await render('positive-offset', [
       host,
@@ -274,7 +286,7 @@ try {
     )
   })
 
-  console.log(`\n${passed}/19 media rendering tests passed`)
+  console.log(`\n${passed}/21 media rendering tests passed`)
 } finally {
   await rm(workspace, {
     recursive: true,
