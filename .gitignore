@@ -24,3 +24,15 @@ dist-ssr
 *.sw?
 
 release/
+
+# Testing
+coverage/
+playwright-report/
+test-results/
+
+# Deployment
+.vercel/
+.env
+.env.local
+.env.*.local
+

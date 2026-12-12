@@ -1,3 +1,4 @@
+import PWASettings from './PWASettings'
 import {
   Sun,
   Moon,
@@ -148,7 +149,7 @@ export default function Settings({ theme, onThemeChange }: Props) {
           <h2 className="font-medium">About Recly</h2>
         </div>
 
-        <p className="recly-muted text-sm">Version 0.6.0</p>
+        <p className="recly-muted text-sm">Version 1.0.0</p>
 
         <a
           href="https://github.com/Akash504-ai/Loom-Clone"
@@ -160,6 +161,7 @@ export default function Settings({ theme, onThemeChange }: Props) {
           <ExternalLink size={14} />
         </a>
       </div>
+      <PWASettings />
     </section>
   )
 }

@@ -1,75 +1,89 @@
-# React + TypeScript + Vite
+# Recly
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A local-first, open-source screen recording and video editing application.
 
-Currently, two official plugins are available:
+Record your screen, microphone and webcam, edit recordings and export videos without uploading them to a server.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- Screen, microphone and webcam recording
+- System audio capture on supported browsers
+- Live recording preview
+- Pause, resume and countdown
+- Local recording library using IndexedDB
+- Search, rename, sort and delete recordings
+- Video trimming
+- MP4 and WebM export
+- Browser-based FFmpeg video processing
+- Light and dark themes
+- Installable Progressive Web App
+- Offline application and video editing support
+- Persistent storage protection
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech Stack
 
-## Expanding the ESLint configuration
+- React
+- TypeScript
+- Vite
+- Tailwind CSS
+- Framer Motion
+- IndexedDB
+- FFmpeg WASM
+- Workbox
+- Vitest
+- Playwright
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Getting Started
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+Clone the repository:
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+    git clone https://github.com/Akash504-ai/Loom-Clone.git
+    cd Loom-Clone
+    npm install
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Start development:
 
-```
+    npm run dev
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Production build:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+    npm run build
+    npm run preview
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Testing
 
-```
+    npm run lint
+    npm test
+    npx playwright install chromium
+    npm run test:e2e
+
+## Offline Usage
+
+Open the production application while online.
+
+Go to Settings and prepare offline editing to cache the FFmpeg engine.
+
+Once the application and engine are cached, supported recording and editing features can work offline.
+
+## Privacy
+
+Recordings are stored in the browser using IndexedDB.
+
+Video processing runs locally using WebAssembly.
+
+No account or recording upload is required.
+
+## Limitations
+
+- Screen capture requires HTTPS or localhost.
+- Screen recording depends on browser and operating system support.
+- System audio availability depends on the selected capture source.
+- Keyboard shortcuts require the application to be focused.
+- Large recordings may consume significant memory.
+- Clearing browser data can remove local recordings.
+- Offline editing requires the video engine to be cached first.
+- Recordings do not automatically sync across devices.
+
+## Version
+
+1.0.0

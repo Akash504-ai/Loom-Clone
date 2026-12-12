@@ -1,3 +1,5 @@
+import PWAUpdate from './components/PWAUpdate'
+import { useOnlineStatus } from './hooks/useOnlineStatus'
 import { useEffect, useState } from 'react'
 import { Video, ShieldCheck } from 'lucide-react'
 
@@ -13,6 +15,7 @@ import { useLocalStorage } from './hooks/useLocalStorage'
 import type { DashboardPage, Theme } from './types/dashboard'
 
 export default function App() {
+  const online = useOnlineStatus()
   const [page, setPage] = useState<DashboardPage>('overview')
   const [mobileOpen, setMobileOpen] = useState(false)
 
@@ -49,6 +52,12 @@ export default function App() {
           onToggleTheme={() => setTheme(value => value === 'dark' ? 'light' : 'dark')}
           onOpenMenu={() => setMobileOpen(true)}
         />
+
+        {!online && (
+          <div role="status" className="border-b border-amber-500/20 bg-amber-500/10 px-5 py-2 text-center text-xs text-amber-600">
+            Offline mode - your local recordings remain available.
+          </div>
+        )}
 
         <main className="mx-auto max-w-[1440px] px-4 py-7 sm:px-8 sm:py-10">
           {page === 'overview' && <Overview onNavigate={navigate} />}
@@ -92,11 +101,12 @@ export default function App() {
           )}
 
           <footer className="recly-muted mt-14 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border)] py-5 text-[11px]">
-            <span>Recly v0.6.0</span>
+            <span>Recly v1.0.0</span>
             <span>Local-first. Private by default.</span>
           </footer>
         </main>
       </div>
+      <PWAUpdate />
     </div>
   )
 }

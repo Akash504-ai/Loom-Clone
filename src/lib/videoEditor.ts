@@ -1,5 +1,33 @@
 import { FFmpeg } from '@ffmpeg/ffmpeg'
-import { fetchFile, toBlobURL } from '@ffmpeg/util'
+import { fetchFile } from '@ffmpeg/util'
+
+
+async function getCachedBlobURL(url: string, mimeType: string) {
+  let response: Response | undefined
+
+  if ('caches' in window) {
+    try {
+      const cache = await caches.open('recly-ffmpeg-v1')
+      response = await cache.match(url)
+    } catch {
+      // Fall back to network.
+    }
+  }
+
+  if (!response) {
+    response = await fetch(url)
+  }
+
+  if (!response.ok) {
+    throw new Error('Unable to load the video engine.')
+  }
+
+  const buffer = await response.arrayBuffer()
+
+  return URL.createObjectURL(
+    new Blob([buffer], { type: mimeType }),
+  )
+}
 
 export interface ExportOptions {
   start: number
@@ -28,12 +56,12 @@ async function getEngine() {
   )
 
   try {
-    const coreURL = await toBlobURL(
+    const coreURL = await getCachedBlobURL(
       new URL('ffmpeg-core.js', base).href,
       'text/javascript',
     )
 
-    const wasmURL = await toBlobURL(
+    const wasmURL = await getCachedBlobURL(
       new URL('ffmpeg-core.wasm', base).href,
       'application/wasm',
     )
