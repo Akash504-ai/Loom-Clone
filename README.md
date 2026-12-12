@@ -1,163 +1,117 @@
 <br>
+<br>
+
+<h1 align="center">recly.</h1>
 
 <p align="center">
-  <img src="./docs/assets/banner.svg" alt="Recly" width="680">
-</p>
-
-<h3 align="center">The open-source recording studio for the web.</h3>
-
-<p align="center">
-  Record your screen. Host podcasts. Edit videos.<br>
-  Everything from your browser.
-</p>
-
-<p align="center">
-  <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-18181b?style=flat-square" alt="License"></a>
-  <a href="https://github.com/Akash504-ai/Recly/tags"><img src="https://img.shields.io/github/v/tag/Akash504-ai/Recly?include_prereleases&style=flat-square&color=18181b" alt="Version"></a>
-  <a href="https://github.com/Akash504-ai/Recly/stargazers"><img src="https://img.shields.io/github/stars/Akash504-ai/Recly?style=flat-square&color=18181b" alt="Stars"></a>
-</p>
-
-<p align="center">
-  <a href="https://recly-psi.vercel.app"><b>Website</b></a> &nbsp;&middot;&nbsp;
-  <a href="./FEATURES.md"><b>Documentation</b></a> &nbsp;&middot;&nbsp;
-  <a href="./ROADMAP.md"><b>Roadmap</b></a> &nbsp;&middot;&nbsp;
-  <a href="https://github.com/Akash504-ai/Recly/discussions"><b>Community</b></a>
+  An open-source recording studio for the web.<br>
+  Record locally. Create together.
 </p>
 
 <br>
 
-## About
+<p align="center">
+  <a href="https://recly-psi.vercel.app">Website</a>
+  &nbsp;&middot;&nbsp;
+  <a href="./FEATURES.md">Documentation</a>
+  &nbsp;&middot;&nbsp;
+  <a href="./ROADMAP.md">Roadmap</a>
+  &nbsp;&middot;&nbsp;
+  <a href="https://github.com/Akash504-ai/Recly/discussions">Community</a>
+</p>
 
-Recly is an open-source, local-first alternative to Loom and Riverside.
+<p align="center">
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-18181b?style=flat-square"></a>
+  <a href="https://github.com/Akash504-ai/Recly/tags"><img src="https://img.shields.io/github/v/tag/Akash504-ai/Recly?include_prereleases&style=flat-square&color=18181b"></a>
+  <a href="https://github.com/Akash504-ai/Recly/stargazers"><img src="https://img.shields.io/github/stars/Akash504-ai/Recly?style=flat-square&color=18181b"></a>
+</p>
 
-A single workspace for screen recording, collaborative podcasts and video editing. Recordings stay on your device until you choose to share them.
+<br>
+<br>
 
-No desktop application. No mandatory installation.
+## Overview
+
+Recly is a local-first, open-source alternative to Loom and Riverside.
+
+Record your screen, host collaborative recording sessions, and turn individual audio and video tracks into a single video. All from your browser.
+
+Your recordings stay on your device until you choose to share them.
 
 <br>
 
 ## Features
 
-**Screen recording**<br>
-Capture your screen, microphone and webcam. Trim, export and manage recordings locally, even offline.
-
-**Podcast studio**<br>
-Host instant or scheduled recording sessions with up to four participants, powered by WebRTC.
-
-**Local-first recording**<br>
-Capture independent participant tracks with incremental storage and interrupted recording recovery.
-
-**Resumable uploads**<br>
-Share recordings with the host through resumable, checksum-verified media transfers.
-
-**Multi-track editing**<br>
-Preview, trim and align recordings with individual audio controls and multiple video layouts.
-
-**Video exports**<br>
-Export combined videos in 720p or 1080p through persistent FFmpeg processing jobs.
+- Screen, microphone and webcam recording.
+- Instant and scheduled podcast rooms.
+- Real-time communication for up to four participants.
+- Independent local recordings with crash recovery.
+- Resumable, checksum-verified media uploads.
+- Multi-track editing and individual audio controls.
+- Multiple layouts and high-resolution MP4 exports.
+- Offline support and a local recording library.
 
 <br>
 
-Explore the complete [feature documentation](./FEATURES.md).
+Explore everything in the [feature documentation](./FEATURES.md).
 
 <br>
 
 ## Getting started
 
-Try the screen recorder at [recly-psi.vercel.app](https://recly-psi.vercel.app).
+Try the [screen recorder](https://recly-psi.vercel.app) directly in your browser.
 
-To run the complete application locally, you will need Node.js 24+, Docker, FFmpeg and FFprobe.
+To run the complete application locally:
 
-<br>
-
-**Clone the repository**
-
-```bash
+```sh
 git clone https://github.com/Akash504-ai/Recly.git
 cd Recly
-```
-
-**Install dependencies**
-
-```bash
 npm install
-cd server
-npm install
-cd ..
 ```
 
-**Start the database**
-
-```bash
-docker compose up -d --wait
-```
-
-Configure your environment variables using the [setup guide](./FEATURES.md#getting-started).
-
-**Start the backend**
-
-```bash
-cd server
-npx prisma generate
-npx prisma migrate deploy
-npm run dev
-```
-
-**Start the frontend**
-
-From the repository root, in another terminal:
-
-```bash
-npm run dev
-```
-
-Open [http://localhost:5173](http://localhost:5173).
+Follow the [development guide](./FEATURES.md#getting-started) to configure the database, backend and media processing environment.
 
 <br>
 
-## Documentation
+## Resources
 
-[Features & Architecture](./FEATURES.md)<br>
-Product capabilities, system design and implementation details.
+[Documentation](./FEATURES.md)<br>
+Features, architecture and implementation.
 
-[Development Roadmap](./ROADMAP.md)<br>
-Upcoming features, infrastructure and scaling plans.
+[Roadmap](./ROADMAP.md)<br>
+Future development and engineering plans.
 
 [Changelog](./CHANGELOG.md)<br>
-Release history and notable changes.
+Releases and notable changes.
 
 [Contributing](./CONTRIBUTING.md)<br>
-Everything you need to start contributing.
+Help build and improve Recly.
 
 <br>
 
-## Project status
+## Status
 
-Recly is in active development.
-
-The screen recorder is publicly available. The podcast studio and multi-track editor are locally tested beta features.
-
-Production podcast infrastructure and extended recording reliability tests are planned.
+Recly is under active development.<br>
+The podcast studio and multi-track editor are locally tested beta features.
 
 <br>
 
 ## Community
 
-Contributions, feedback and ideas are welcome.
+Ideas, feedback and contributions are welcome.
 
-[Report an issue](https://github.com/Akash504-ai/Recly/issues/new/choose) &nbsp;&middot;&nbsp;
-[Start a discussion](https://github.com/Akash504-ai/Recly/discussions) &nbsp;&middot;&nbsp;
-[Contribute](./CONTRIBUTING.md)
+[Issues](https://github.com/Akash504-ai/Recly/issues)
+&middot;
+[Discussions](https://github.com/Akash504-ai/Recly/discussions)
+&middot;
+[Contributing](./CONTRIBUTING.md)
+&middot;
+[Security](./SECURITY.md)
 
 <br>
 
 ## License
 
-Released under the [MIT License](./LICENSE). Third-party dependencies retain their respective licenses.
-
-[Code of Conduct](./CODE_OF_CONDUCT.md) &nbsp;&middot;&nbsp;
-[Security](./SECURITY.md) &nbsp;&middot;&nbsp;
-[Support](./SUPPORT.md)
+[MIT](./LICENSE). Third-party dependencies retain their respective licenses.
 
 <br>
 
