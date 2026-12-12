@@ -1,4 +1,4 @@
-﻿# Recly - Engineering Roadmap
+# Recly - Engineering Roadmap
 
 This document describes potential future development of Recly, including product features, architectural improvements, reliability, security and scaling strategies.
 

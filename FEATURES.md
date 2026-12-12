@@ -176,9 +176,9 @@ Participants must provide recording consent. Original podcast tracks are not aut
 ### Clone the repository
 
 ```bash
-git clone https://github.com/Akash504-ai/Loom-Clone.git
-cd Loom-Clone
-git checkout feat/v2-podcast-studio
+git clone https://github.com/Akash504-ai/Recly.git
+cd Recly
+git switch main
 ```
 
 ### Install dependencies
