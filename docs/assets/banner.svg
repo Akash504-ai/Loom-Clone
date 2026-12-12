@@ -1,25 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420">
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="280" viewBox="0 0 1000 280">
   <defs>
     <radialGradient id="glow">
-      <stop offset="0%" stop-color="#ef4444" stop-opacity=".12"/>
-      <stop offset="100%" stop-color="#ef4444" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#ef4444" stop-opacity=".09"/>
+      <stop offset="100%" stop-color="#09090b" stop-opacity="0"/>
     </radialGradient>
-    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-      <path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity=".035"/>
-    </pattern>
   </defs>
 
-  <rect width="1200" height="420" rx="20" fill="#09090b"/>
-  <rect width="1200" height="420" rx="20" fill="url(#grid)"/>
-  <ellipse cx="600" cy="180" rx="500" ry="220" fill="url(#glow)"/>
+  <rect width="1000" height="280" rx="16" fill="#09090b"/>
+  <rect x="1" y="1" width="998" height="278" rx="15" fill="none" stroke="#27272a"/>
+  <ellipse cx="500" cy="120" rx="350" ry="180" fill="url(#glow)"/>
 
-  <rect x="558" y="65" width="84" height="84" rx="24" fill="#18181b" stroke="#3f3f46"/>
-  <circle cx="600" cy="107" r="23" fill="none" stroke="#ef4444" stroke-width="3"/>
-  <circle cx="600" cy="107" r="13" fill="#ef4444"/>
+  <circle cx="399" cy="110" r="23" fill="none" stroke="#ef4444" stroke-width="3"/>
+  <circle cx="399" cy="110" r="13" fill="#ef4444"/>
 
-  <text x="600" y="235" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="82" font-weight="700" letter-spacing="-5" fill="#fafafa">recly.</text>
+  <text x="438" y="134" font-family="Arial, Helvetica, sans-serif"
+        font-size="76" font-weight="700" letter-spacing="-5" fill="#fafafa">recly.</text>
 
-  <text x="600" y="283" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#a1a1aa">Record locally. Create together.</text>
-
-  <text x="600" y="358" text-anchor="middle" font-family="monospace" font-size="12" letter-spacing="3" fill="#71717a">SCREEN RECORDING / PODCAST STUDIO / VIDEO EDITING</text>
+  <text x="500" y="185" text-anchor="middle"
+        font-family="Arial, Helvetica, sans-serif"
+        font-size="19" letter-spacing=".3" fill="#a1a1aa">Record locally. Create together.</text>
 </svg>
