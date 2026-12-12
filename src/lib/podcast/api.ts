@@ -1,3 +1,5 @@
+import type { PodcastRecording } from '../../types/podcast/recording'
+
 import type {
   CreateRoomInput,
   PodcastSession,
@@ -64,6 +66,33 @@ async function request<T>(
 const rooms = '/api/rooms'
 
 export const podcastApi = {
+  startRecording(token: string) {
+    return request<PodcastRecording>(
+      rooms + '/session/recording/start',
+      'POST',
+      {},
+      token,
+    )
+  },
+
+  stopRecording(token: string) {
+    return request<PodcastRecording>(
+      rooms + '/session/recording/stop',
+      'POST',
+      {},
+      token,
+    )
+  },
+
+  listRecordings(token: string) {
+    return request<PodcastRecording[]>(
+      rooms + '/session/recordings',
+      'GET',
+      undefined,
+      token,
+    )
+  },
+
   createRoom(input: CreateRoomInput) {
     return request<PodcastSession>(rooms, 'POST', input)
   },

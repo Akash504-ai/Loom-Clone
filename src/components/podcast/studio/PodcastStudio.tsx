@@ -1,3 +1,6 @@
+import { usePodcastRecording } from '../../../hooks/podcast/usePodcastRecording'
+import RecordingControls from '../recording/RecordingControls'
+
 import { useEffect, useState } from 'react'
 import {
   Mic, MicOff, Video, VideoOff, PhoneOff,
@@ -54,6 +57,30 @@ export default function PodcastStudio({ session, onLeave }: Props) {
     localStream: media.stream,
     peers: realtime.peers,
     enabled: live && !timer.expired && !realtime.closed,
+  })
+
+  const activeRecording =
+    realtime.roomState?.activeRecording ?? null
+
+  const recordingActive = Boolean(activeRecording)
+
+  const allConsented = participants
+    .filter(item => item.status !== 'WAITING' && item.status !== 'REMOVED')
+    .every(item => Boolean(item.consentedAt))
+
+  const recording = usePodcastRecording({
+    recording: activeRecording,
+    roomId: room.id,
+    participantId: participant.id,
+    participantName: participant.name,
+    title: room.title,
+    stream: media.stream,
+    allowed:
+      live &&
+      realtime.connected &&
+      !realtime.closed &&
+      !timer.expired &&
+      Boolean(participant.consentedAt),
   })
 
   const { updateMedia } = realtime
@@ -136,6 +163,7 @@ export default function PodcastStudio({ session, onLeave }: Props) {
       }
     }
 
+    await recording.stop('INTERRUPTED')
     stop()
     onLeave()
   }
@@ -146,7 +174,7 @@ export default function PodcastStudio({ session, onLeave }: Props) {
     peer => peer.participantId !== participant.id,
   )
 
-  const displayError = error || media.error || rtc.error || realtime.error
+  const displayError = error || recording.error || media.error || rtc.error || realtime.error
 
   return (
     <div className="space-y-5">
@@ -154,8 +182,14 @@ export default function PodcastStudio({ session, onLeave }: Props) {
         <div>
           <button
             onClick={() => {
-              stop()
-              onLeave()
+              if (recordingActive || recording.active) {
+                if (!window.confirm('Leave and interrupt your local recording?')) return
+              }
+
+              void recording.stop('INTERRUPTED').finally(() => {
+                stop()
+                onLeave()
+              })
             }}
             className="recly-muted mb-3 flex items-center gap-2 text-xs"
           >
@@ -342,6 +376,27 @@ export default function PodcastStudio({ session, onLeave }: Props) {
             </button>
           </div>
 
+          <RecordingControls
+            host={host}
+            live={live}
+            recording={recordingActive}
+            localActive={recording.active}
+            allConsented={allConsented}
+            connected={realtime.connected}
+            mediaReady={Boolean(media.stream)}
+            busy={busy}
+            durationMs={recording.durationMs}
+            sizeBytes={recording.sizeBytes}
+            onStart={() => void action(async () => {
+              await recording.prepareStorage()
+              await podcastApi.startRecording(session.token)
+            })}
+            onStop={() => void action(async () => {
+              await podcastApi.stopRecording(session.token)
+              await recording.stop('COMPLETED')
+            })}
+          />
+
           {showDevices && (
             <div className="recly-panel space-y-4 rounded-2xl p-5">
               <h3 className="font-medium">Device settings</h3>
@@ -383,7 +438,7 @@ export default function PodcastStudio({ session, onLeave }: Props) {
               </label>
 
               <button
-                disabled={media.loading || realtime.closed || timer.expired}
+                disabled={media.loading || realtime.closed || timer.expired || recordingActive}
                 onClick={() => void media.initialize(
                   microphoneId || undefined,
                   cameraId || undefined,
@@ -411,9 +466,19 @@ export default function PodcastStudio({ session, onLeave }: Props) {
               type="checkbox"
               checked={Boolean(participant.consentedAt)}
               disabled={busy || !live}
-              onChange={e => void action(
-                () => podcastApi.consent(session.token, e.target.checked)
-              )}
+              onChange={e => {
+                const consent = e.target.checked
+
+                void action(async () => {
+                  if (!consent) {
+                    await recording.stop('INTERRUPTED')
+                  } else {
+                    await recording.prepareStorage()
+                  }
+
+                  await podcastApi.consent(session.token, consent)
+                })
+              }}
               className="h-5 w-5 accent-violet-500"
             />
           </div>

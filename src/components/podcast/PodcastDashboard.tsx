@@ -1,3 +1,4 @@
+import PodcastLibrary from './library/PodcastLibrary'
 import { useState } from 'react'
 import {
   Mic, Plus, CalendarDays, Clock, Users,
@@ -264,6 +265,8 @@ export default function PodcastDashboard() {
           </div>
         )}
       </section>
+
+      <PodcastLibrary />
 
       {showCreate && (
         <CreateRoomModal

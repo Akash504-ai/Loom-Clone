@@ -14,7 +14,8 @@
     "db:deploy": "prisma migrate deploy",
     "db:studio": "prisma studio",
     "test:rooms": "tsx tests/rooms.test.ts",
-    "test:signaling": "tsx tests/signaling.test.ts"
+    "test:signaling": "tsx tests/signaling.test.ts",
+    "test:recording": "tsx tests/recording.test.ts"
   },
   "keywords": [],
   "author": "",

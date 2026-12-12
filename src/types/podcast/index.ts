@@ -1,3 +1,5 @@
+import type { PodcastRecording } from './recording'
+
 export type RoomStatus =
   | 'SCHEDULED'
   | 'WAITING'
@@ -52,6 +54,7 @@ export interface RoomState {
   room: PodcastRoom
   participant: Participant
   participants: Participant[]
+  activeRecording: PodcastRecording | null
   serverTime: string
   endsAt: string
 }

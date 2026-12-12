@@ -1,3 +1,9 @@
+import {
+  startRecording,
+  stopRecording,
+  listRecordings,
+} from '../services/recording/recording.service.js'
+
 import { Router } from 'express'
 import { rateLimit } from 'express-rate-limit'
 import {
@@ -124,5 +130,35 @@ roomRouter.post(
   requireHost,
   async (req: AuthenticatedRequest, res) => {
     res.json(await finishRoom(req.session!.roomId, 'CANCELLED'))
+  },
+)
+
+
+roomRouter.post(
+  '/session/recording/start',
+  requireSession,
+  requireHost,
+  async (req: AuthenticatedRequest, res) => {
+    res.setHeader('Cache-Control', 'no-store')
+    res.status(201).json(await startRecording(req.session!))
+  },
+)
+
+roomRouter.post(
+  '/session/recording/stop',
+  requireSession,
+  requireHost,
+  async (req: AuthenticatedRequest, res) => {
+    res.setHeader('Cache-Control', 'no-store')
+    res.json(await stopRecording(req.session!))
+  },
+)
+
+roomRouter.get(
+  '/session/recordings',
+  requireSession,
+  async (req: AuthenticatedRequest, res) => {
+    res.setHeader('Cache-Control', 'no-store')
+    res.json(await listRecordings(req.session!))
   },
 )

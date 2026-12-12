@@ -288,10 +288,22 @@ export async function getRoomState(session: SessionClaims) {
     orderBy: { createdAt: 'asc' },
   })
 
+  const activeRecording =
+    participant.status !== 'WAITING' &&
+    room.status === 'RECORDING'
+      ? await prisma.recording.findFirst({
+          where: {
+            roomId: room.id,
+            status: 'RECORDING',
+          },
+        })
+      : null
+
   return {
     room,
     participant,
     participants,
+    activeRecording,
     serverTime: new Date().toISOString(),
     endsAt: new Date(
       room.scheduledAt.getTime() + room.durationMinutes * 60_000,
@@ -332,6 +344,29 @@ export async function manageParticipant(
       room.status === 'RECORDING'
     )) {
       throw new AppError(409, 'Participant cannot be admitted')
+    }
+
+    if (action === 'remove' && room.status === 'RECORDING') {
+      await tx.recording.updateMany({
+        where: {
+          roomId: room.id,
+          status: 'RECORDING',
+        },
+        data: {
+          status: 'INTERRUPTED',
+          endedAt: new Date(),
+        },
+      })
+
+      await tx.room.update({
+        where: { id: room.id },
+        data: { status: 'LIVE' },
+      })
+
+      await tx.participant.updateMany({
+        where: { roomId: room.id },
+        data: { consentedAt: null },
+      })
     }
 
     const updated = await tx.participant.update({
@@ -380,7 +415,34 @@ export async function updateConsent(
     }
 
     if (!consent && room.status === 'RECORDING') {
-      throw new AppError(409, 'Stop recording before changing consent')
+      await tx.recording.updateMany({
+        where: {
+          roomId: room.id,
+          status: 'RECORDING',
+        },
+        data: {
+          status: 'INTERRUPTED',
+          endedAt: new Date(),
+        },
+      })
+
+      await tx.room.update({
+        where: { id: room.id },
+        data: { status: 'LIVE' },
+      })
+
+      await tx.participant.updateMany({
+        where: { roomId: room.id },
+        data: { consentedAt: null },
+      })
+
+      await tx.roomEvent.create({
+        data: {
+          roomId: room.id,
+          participantId: session.participantId,
+          type: 'RECORDING_CONSENT_WITHDRAWN',
+        },
+      })
     }
 
     return tx.participant.update({
