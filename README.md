@@ -1,119 +1,127 @@
+<br />
+
 <p align="center">
-  <img src="./docs/assets/banner.svg" alt="Recly - Record locally. Create together." width="100%" />
+  <img src="./docs/assets/banner.svg" alt="Recly" width="760" />
+</p>
+
+<h3 align="center">
+  The open-source recording studio for the web.
+</h3>
+
+<p align="center">
+  Record your screen. Host podcasts. Edit videos.<br />
+  Your browser, your recordings, your control.
 </p>
 
 <p align="center">
-  <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-18181b?style=flat-square" alt="MIT License" /></a>
-  <a href="https://github.com/Akash504-ai/Recly/tags"><img src="https://img.shields.io/github/v/tag/Akash504-ai/Recly?include_prereleases&style=flat-square&color=18181b&label=version" alt="Version" /></a>
-  <a href="https://github.com/Akash504-ai/Recly/stargazers"><img src="https://img.shields.io/github/stars/Akash504-ai/Recly?style=flat-square&color=18181b" alt="GitHub stars" /></a>
-  <a href="https://github.com/Akash504-ai/Recly/issues"><img src="https://img.shields.io/github/issues/Akash504-ai/Recly?style=flat-square&color=18181b" alt="GitHub issues" /></a>
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-18181b?style=flat-square" alt="License" /></a>
+  <a href="https://github.com/Akash504-ai/Recly/tags"><img src="https://img.shields.io/github/v/tag/Akash504-ai/Recly?include_prereleases&style=flat-square&color=18181b" alt="Version" /></a>
+  <a href="https://github.com/Akash504-ai/Recly/stargazers"><img src="https://img.shields.io/github/stars/Akash504-ai/Recly?style=flat-square&color=18181b" alt="Stars" /></a>
 </p>
 
 <p align="center">
-  <a href="https://recly-psi.vercel.app"><strong>Try Recly</strong></a> &nbsp;&middot;&nbsp;
-  <a href="./FEATURES.md"><strong>Documentation</strong></a> &nbsp;&middot;&nbsp;
-  <a href="./ROADMAP.md"><strong>Roadmap</strong></a> &nbsp;&middot;&nbsp;
-  <a href="https://github.com/Akash504-ai/Recly/discussions"><strong>Community</strong></a>
+  <a href="https://recly-psi.vercel.app"><b>Website</b></a>
+  &nbsp;&nbsp;&bull;&nbsp;&nbsp;
+  <a href="./FEATURES.md"><b>Documentation</b></a>
+  &nbsp;&nbsp;&bull;&nbsp;&nbsp;
+  <a href="./ROADMAP.md"><b>Roadmap</b></a>
+  &nbsp;&nbsp;&bull;&nbsp;&nbsp;
+  <a href="https://github.com/Akash504-ai/Recly/discussions"><b>Community</b></a>
 </p>
 
 <br />
 
-Recly is an open-source, local-first alternative to Loom and Riverside. Record your screen, host collaborative recording sessions, and edit multi-participant videos directly from your browser.
+## Introduction
 
-Your recordings belong to you. Media is captured locally and shared only when you choose to upload it.
+Recly is an open-source, local-first alternative to Loom and Riverside, built entirely for the browser.
 
-## Why Recly?
+It brings screen recording, collaborative podcast recording and multi-track video editing into a single application.
 
-- **Browser-native.** No desktop application or mandatory installation.
-- **Local-first.** Record and store media on your own device.
-- **Independent tracks.** Each participant records their own audio and video, reducing dependence on the quality of the live connection.
-- **Recoverable by design.** Incremental media storage, interrupted recording recovery and resumable uploads.
-- **Open source.** Inspect, modify and self-host the software under the MIT License.
+Recordings are stored locally on your device. No mandatory installation or automatic media uploads.
 
-## What you can do
+<br />
 
-<table>
-  <tr>
-    <td width="33%" valign="top">
-      <h3>Screen Recorder</h3>
-      <p>Capture, edit and export recordings without leaving your browser.</p>
-      <ul>
-        <li>Screen, window and webcam capture</li>
-        <li>Microphone recording</li>
-        <li>Local recording library</li>
-        <li>Video trimming</li>
-        <li>MP4 and WebM exports</li>
-        <li>Offline and PWA support</li>
-      </ul>
-    </td>
-    <td width="33%" valign="top">
-      <h3>Podcast Studio</h3>
-      <p>Bring people together and capture independent participant tracks.</p>
-      <ul>
-        <li>Up to four participants</li>
-        <li>Instant and scheduled rooms</li>
-        <li>Real-time audio and video</li>
-        <li>Waiting rooms and host controls</li>
-        <li>Recording consent</li>
-        <li>Resumable track sharing</li>
-      </ul>
-    </td>
-    <td width="33%" valign="top">
-      <h3>Video Editor</h3>
-      <p>Turn individual recordings into a single edited video.</p>
-      <ul>
-        <li>Multi-track playback</li>
-        <li>Timeline trimming</li>
-        <li>Track alignment controls</li>
-        <li>Individual audio controls</li>
-        <li>Multiple video layouts</li>
-        <li>720p and 1080p MP4 exports</li>
-      </ul>
-    </td>
-  </tr>
-</table>
+## Features
 
-## How it works
+### Screen recording
 
-Recly separates real-time communication from recording and media processing.
+Record your screen, microphone and webcam directly from your browser.
+
+- Screen, window and browser tab capture
+- Local recording library
+- Video trimming and conversion
+- MP4 and WebM exports
+- Offline recording and PWA support
+
+<br />
+
+### Podcast studio
+
+Create a recording room, invite participants and record independent audio and video tracks.
+
+- Instant and scheduled recording sessions
+- Up to four participants per room
+- Real-time communication using WebRTC
+- Waiting rooms, host controls and recording consent
+- Local recording recovery
+- Resumable media uploads with SHA-256 verification
+
+<br />
+
+### Video editing
+
+Combine participant recordings into a single video without modifying the original media.
+
+- Multi-track playback and timeline trimming
+- Individual volume, mute and alignment controls
+- Grid, side-by-side and speaker layouts
+- Persistent background export jobs
+- 720p and 1080p MP4 exports
+
+<br />
+
+## Architecture
+
+Recly separates live communication, local recording and media processing.
 
 ```mermaid
-flowchart LR
-    A[Local Capture] --> B[IndexedDB]
-    B --> C[Resumable Upload]
-    C --> D[Media Storage]
-    D --> E[Multi-track Editor]
-    E --> F[FFmpeg Worker]
-    F --> G[MP4 Export]
+flowchart TD
+    A[Participants] <-->|WebRTC| B[Live Studio]
+    A --> C[Local Media Capture]
+    C --> D[IndexedDB]
+    D -->|Resumable Upload| E[Media Storage]
+    E --> F[Multi-track Editor]
+    F --> G[FFmpeg Worker]
+    G --> H[Final MP4]
 ```
 
-Participants communicate through WebRTC while recording their own media locally. Shared tracks are transferred in chunks and verified using SHA-256 checksums.
+Each participant records their own media independently of the live call. Tracks can then be shared with the host, edited and exported into a combined video.
 
-The host can preview, trim and align the available tracks before submitting a persistent export job. FFmpeg processes the final video without modifying the original recordings.
+Read more about the [system architecture](./FEATURES.md#system-architecture) and [recording pipeline](./FEATURES.md#recording-pipeline).
 
-For the complete system design, see the [architecture documentation](./FEATURES.md#system-architecture).
+<br />
 
-## Technology
+## Built with
 
-| | |
-| :--- | :--- |
-| Application | React, TypeScript, Vite, Tailwind CSS |
-| Backend | Node.js, Express, Prisma |
-| Real-time | WebRTC, Socket.IO |
-| Storage | PostgreSQL, IndexedDB, Filesystem |
-| Media | MediaRecorder API, FFmpeg, FFmpeg.wasm |
-| Infrastructure | Docker, Docker Compose |
-| Testing | Vitest, Playwright, Integration Tests |
+<p>
+  <img src="https://skillicons.dev/icons?i=ts,react,vite,tailwind,nodejs,express,postgres,prisma,docker" alt="Technology stack" />
+</p>
+
+WebRTC &middot; Socket.IO &middot; IndexedDB &middot; FFmpeg &middot; Vitest &middot; Playwright
+
+<br />
 
 ## Getting started
 
-The screen recorder is available at **[recly-psi.vercel.app](https://recly-psi.vercel.app)**.
+The screen recorder can be accessed through the [website](https://recly-psi.vercel.app).
 
-To run the complete application, including the podcast studio, follow the local setup below.
+The complete application, including the podcast studio, can be run locally.
 
 ### Prerequisites
 
-Node.js 24+, npm, Docker, FFmpeg and FFprobe.
+- Node.js 24+
+- Docker and Docker Compose
+- FFmpeg and FFprobe
 
 ### Installation
 
@@ -130,7 +138,7 @@ cd ..
 docker compose up -d --wait
 ```
 
-Configure the environment variables using the [local setup guide](./FEATURES.md#getting-started).
+Configure the environment variables by following the [setup guide](./FEATURES.md#getting-started).
 
 ### Start the backend
 
@@ -145,67 +153,70 @@ npm run dev
 
 ### Start the frontend
 
-From the repository root, in a separate terminal:
+Open another terminal from the repository root.
 
 ```bash
 npm run dev
 ```
 
-Open [localhost:5173](http://localhost:5173).
+Visit **http://localhost:5173**.
+
+<br />
 
 ## Documentation
 
 | Resource | Description |
 | :--- | :--- |
-| [Features](./FEATURES.md#features) | Complete product capabilities |
+| [Features](./FEATURES.md) | Product capabilities and technical documentation |
 | [Architecture](./FEATURES.md#system-architecture) | System design and component interactions |
-| [Recording Pipeline](./FEATURES.md#recording-pipeline) | Media capture, storage and processing |
-| [Engineering Decisions](./FEATURES.md#engineering-decisions) | Technical decisions and trade-offs |
-| [Local Development](./FEATURES.md#getting-started) | Environment configuration and setup |
-| [Testing](./FEATURES.md#testing) | Automated and manual validation |
-| [Roadmap](./ROADMAP.md) | Future features, reliability and infrastructure |
-| [Changelog](./CHANGELOG.md) | Version history and notable changes |
+| [Development](./FEATURES.md#getting-started) | Local environment and setup |
+| [Testing](./FEATURES.md#testing) | Automated and manual testing |
+| [Roadmap](./ROADMAP.md) | Future development and infrastructure |
+| [Changelog](./CHANGELOG.md) | Release history |
+
+<br />
 
 ## Project status
 
-| Component | Status |
-| :--- | :--- |
-| Screen Recorder | Publicly available |
-| Podcast Studio | Locally tested beta |
-| Multi-track Editor | Locally tested beta |
-| Media Export Engine | Locally tested beta |
-| Production Podcast Infrastructure | Planned |
+> [!NOTE]
+> Recly is currently in active development. The podcast studio and multi-track editor are locally tested beta features. Production podcast infrastructure, extended recording tests and additional reliability improvements are planned.
 
-The core recording, track sharing, editing and export workflows have been implemented and tested locally.
+Follow the [roadmap](./ROADMAP.md) for upcoming improvements.
 
-Production deployment, extended recording tests, guest session recovery and automatic track synchronization remain future work.
-
-See the [engineering roadmap](./ROADMAP.md) for details.
+<br />
 
 ## Contributing
 
-Recly welcomes contributions across product development, documentation, accessibility, testing and infrastructure.
+Contributions are welcome, whether you are fixing a bug, improving documentation or building something new.
 
-Read the [contribution guidelines](./CONTRIBUTING.md) before submitting a pull request.
+Read the [contribution guidelines](./CONTRIBUTING.md) to get started.
 
-- [Report a bug or request a feature](https://github.com/Akash504-ai/Recly/issues/new/choose)
-- [Join the discussion](https://github.com/Akash504-ai/Recly/discussions)
-- [Code of Conduct](./CODE_OF_CONDUCT.md)
-- [Security Policy](./SECURITY.md)
-- [Support](./SUPPORT.md)
+<p>
+  <a href="https://github.com/Akash504-ai/Recly/issues/new/choose">Open an issue</a>
+  &nbsp;&middot;&nbsp;
+  <a href="https://github.com/Akash504-ai/Recly/discussions">Join the discussion</a>
+  &nbsp;&middot;&nbsp;
+  <a href="./CODE_OF_CONDUCT.md">Code of conduct</a>
+  &nbsp;&middot;&nbsp;
+  <a href="./SECURITY.md">Security</a>
+</p>
+
+<br />
 
 ## License
 
-Recly is licensed under the [MIT License](./LICENSE). Third-party dependencies remain subject to their respective licenses.
+Released under the [MIT License](./LICENSE). Third-party dependencies remain subject to their respective licenses.
+
+<br />
 
 ---
 
 <p align="center">
-  Built and maintained by <a href="https://github.com/Akash504-ai">Akash Santra</a>.
+  <sub>Built and maintained by <a href="https://github.com/Akash504-ai">Akash Santra</a>.</sub>
 </p>
 
 <p align="center">
-  <a href="https://akashsantra.vercel.app">Portfolio</a> &middot;
-  <a href="https://www.linkedin.com/in/akashsantra/">LinkedIn</a> &middot;
-  <a href="https://x.com/akashsantra999">X</a>
+  <sub>If you find Recly useful, consider giving it a star.</sub>
 </p>
+
+<br />
