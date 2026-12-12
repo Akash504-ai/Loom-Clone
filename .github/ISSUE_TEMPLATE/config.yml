@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/Akash504-ai/Recly/security/advisories/new
+    about: Report security vulnerabilities privately.
+  - name: Technical documentation
+    url: https://github.com/Akash504-ai/Recly/blob/main/FEATURES.md
+    about: Read the setup and technical documentation.
