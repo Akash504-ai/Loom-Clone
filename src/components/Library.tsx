@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import {
   Search,
+  Scissors,
   Video,
   Play,
   Download,
@@ -20,6 +21,7 @@ import {
 import { formatTime } from '../lib/recorder'
 import type { SavedRecording } from '../types/library'
 import StorageUsage from './StorageUsage'
+import VideoEditor from './VideoEditor'
 import { formatBytes } from '../lib/formatBytes'
 
 function RecordingThumbnail({ blob }: { blob: Blob }) {
@@ -136,6 +138,7 @@ export default function Library() {
   const { recordings, loading, error } = useLibrary()
 
   const [search, setSearch] = useState('')
+  const [editing, setEditing] = useState<SavedRecording | null>(null)
   const [sort, setSort] = useState('newest')
   const [selected, setSelected] = useState<SavedRecording | null>(null)
   const [actionError, setActionError] = useState('')
@@ -287,6 +290,15 @@ export default function Library() {
                   </button>
 
                   <button
+                    onClick={() => setEditing(recording)}
+                    title="Edit video"
+                    aria-label="Edit video"
+                    className="rounded-lg border border-zinc-800 p-2 text-violet-400"
+                  >
+                    <Scissors size={16} />
+                  </button>
+
+                  <button
                     onClick={() => downloadRecording(recording)}
                     title="Download"
                     aria-label="Download"
@@ -317,6 +329,13 @@ export default function Library() {
             </article>
           ))}
         </div>
+      )}
+
+      {editing && (
+        <VideoEditor
+          recording={editing}
+          onClose={() => setEditing(null)}
+        />
       )}
 
       {selected && (

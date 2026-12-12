@@ -76,9 +76,10 @@ export default function App() {
         {page === 'library' && <Library />}
 
         <footer className="mt-12 text-center text-xs text-zinc-600">
-          Recly v0.4.0
+          Recly v0.5.0
         </footer>
       </main>
     </div>
   )
 }
+
