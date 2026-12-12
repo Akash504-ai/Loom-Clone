@@ -1,6 +1,6 @@
 import PWAUpdate from './components/PWAUpdate'
 import { useOnlineStatus } from './hooks/useOnlineStatus'
-import { useEffect, useState } from 'react'
+import { useEffect, useState, lazy, Suspense } from 'react'
 import { Video, ShieldCheck } from 'lucide-react'
 
 import Recorder from './components/Recorder'
@@ -14,9 +14,13 @@ import Settings from './components/dashboard/Settings'
 import { useLocalStorage } from './hooks/useLocalStorage'
 import type { DashboardPage, Theme } from './types/dashboard'
 
+const PodcastDashboard = lazy(
+  () => import('./components/podcast/PodcastDashboard'),
+)
+
 export default function App() {
   const online = useOnlineStatus()
-  const [page, setPage] = useState<DashboardPage>('overview')
+  const [page, setPage] = useState<DashboardPage>(() => new URLSearchParams(window.location.search).has('room') ? 'podcast' : 'overview')
   const [mobileOpen, setMobileOpen] = useState(false)
 
   const [theme, setTheme] = useLocalStorage<Theme>('recly-theme', 'dark')
@@ -60,6 +64,15 @@ export default function App() {
         )}
 
         <main className="mx-auto max-w-[1440px] px-4 py-7 sm:px-8 sm:py-10">
+          <div hidden={page !== 'podcast'}>
+            <Suspense fallback={
+              <p className="recly-muted p-5 text-sm">
+                Loading Podcast Studio...
+              </p>
+            }>
+              <PodcastDashboard />
+            </Suspense>
+          </div>
           {page === 'overview' && <Overview onNavigate={navigate} />}
 
           <div hidden={page !== 'recorder'}>

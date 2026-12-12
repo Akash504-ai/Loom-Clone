@@ -1,0 +1,206 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum RoomStatus {
+  SCHEDULED
+  WAITING
+  LIVE
+  RECORDING
+  COMPLETED
+  CANCELLED
+  EXPIRED
+}
+
+enum ParticipantRole {
+  HOST
+  GUEST
+}
+
+enum ParticipantStatus {
+  WAITING
+  ADMITTED
+  CONNECTED
+  DISCONNECTED
+  REMOVED
+}
+
+enum RecordingStatus {
+  RECORDING
+  COMPLETED
+  INTERRUPTED
+  FAILED
+}
+
+model Room {
+  id              String     @id @default(uuid())
+  code            String     @unique
+  title           String
+  description     String?
+  hostSecretHash  String
+  scheduledAt     DateTime
+  durationMinutes Int
+  maxParticipants Int        @default(4)
+  status          RoomStatus @default(SCHEDULED)
+  waitingRoom     Boolean    @default(true)
+  startedAt       DateTime?
+  endedAt         DateTime?
+  createdAt       DateTime   @default(now())
+  updatedAt       DateTime   @updatedAt
+
+  participants Participant[]
+  recordings   Recording[]
+  events       RoomEvent[]
+
+  @@index([status, scheduledAt])
+}
+
+model Participant {
+  id             String            @id @default(uuid())
+  roomId         String
+  name           String
+  role           ParticipantRole   @default(GUEST)
+  status         ParticipantStatus @default(WAITING)
+  consentedAt    DateTime?
+  joinedAt       DateTime?
+  disconnectedAt DateTime?
+  createdAt      DateTime          @default(now())
+  updatedAt      DateTime          @updatedAt
+
+  room   Room             @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  tracks RecordingTrack[]
+
+  @@index([roomId, status])
+}
+
+model Recording {
+  id        String          @id @default(uuid())
+  roomId    String
+  status    RecordingStatus @default(RECORDING)
+  startedAt DateTime        @default(now())
+  endedAt   DateTime?
+  createdAt DateTime        @default(now())
+
+  room   Room             @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  tracks RecordingTrack[]
+
+  @@index([roomId])
+}
+
+enum UploadStatus {
+  PENDING
+  UPLOADING
+  COMPLETED
+  FAILED
+  CANCELLED
+}
+
+model RecordingTrack {
+  id            String          @id @default(uuid())
+  recordingId   String
+  participantId String
+  mimeType      String
+  durationMs    Int             @default(0)
+  sizeBytes     BigInt          @default(0)
+  chunkCount    Int             @default(0)
+  status        RecordingStatus @default(RECORDING)
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
+
+  recording   Recording   @relation(fields: [recordingId], references: [id], onDelete: Cascade)
+  participant Participant @relation(fields: [participantId], references: [id], onDelete: Cascade)
+
+  upload RecordingUpload?
+
+  @@index([recordingId])
+  @@index([participantId])
+}
+
+model RoomEvent {
+  id            String   @id @default(uuid())
+  roomId        String
+  participantId String?
+  type          String
+  payload       Json?
+  createdAt     DateTime @default(now())
+
+  room Room @relation(fields: [roomId], references: [id], onDelete: Cascade)
+
+  @@index([roomId, createdAt])
+}
+
+model RecordingUpload {
+  id             String       @id @default(uuid())
+  trackId        String       @unique
+  expectedBytes  BigInt
+  receivedBytes  BigInt       @default(0)
+  expectedChunks Int
+  status         UploadStatus @default(PENDING)
+  storageKey     String       @unique
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+  completedAt    DateTime?
+
+  track  RecordingTrack @relation(fields: [trackId], references: [id], onDelete: Cascade)
+  chunks UploadChunk[]
+
+  @@index([status, updatedAt])
+}
+
+model UploadChunk {
+  id        String   @id @default(uuid())
+  uploadId  String
+  sequence  Int
+  sizeBytes Int
+  checksum  String
+  createdAt DateTime @default(now())
+
+  upload RecordingUpload @relation(fields: [uploadId], references: [id], onDelete: Cascade)
+
+  @@unique([uploadId, sequence])
+}
+
+model RecordingConsent {
+  recordingId   String
+  participantId String
+  consentedAt   DateTime
+  createdAt     DateTime @default(now())
+
+  @@id([recordingId, participantId])
+}
+
+enum PodcastExportStatus {
+  QUEUED
+  PREPARING
+  PROCESSING
+  COMPLETED
+  FAILED
+  CANCELLED
+}
+
+model PodcastExport {
+  id            String              @id @default(uuid())
+  roomId        String
+  recordingId   String
+  participantId String
+  status        PodcastExportStatus @default(QUEUED)
+  settings      Json
+  progress      Int                 @default(0)
+  outputKey     String?             @unique
+  sizeBytes     BigInt              @default(0)
+  durationMs    Int                 @default(0)
+  error         String?
+  createdAt     DateTime            @default(now())
+  updatedAt     DateTime            @updatedAt
+  startedAt     DateTime?
+  completedAt   DateTime?
+
+  @@index([roomId, createdAt])
+  @@index([recordingId])
+  @@index([status, createdAt])
+}
