@@ -54,6 +54,14 @@ export async function startRecording(session: SessionClaims) {
       },
     })
 
+    await tx.recordingConsent.createMany({
+      data: participants.map(participant => ({
+        recordingId: recording.id,
+        participantId: participant.id,
+        consentedAt: participant.consentedAt!,
+      })),
+    })
+
     await tx.room.update({
       where: { id: room.id },
       data: { status: 'RECORDING' },

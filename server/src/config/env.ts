@@ -18,6 +18,10 @@ const schema = z.object({
   TURN_URL: z.string().optional(),
   TURN_USERNAME: z.string().optional(),
   TURN_CREDENTIAL: z.string().optional(),
+
+  UPLOAD_STORAGE_DIR: z.string().min(1).default('./storage'),
+  UPLOAD_MAX_TRACK_BYTES: z.coerce.number().int().positive().default(8589934592),
+  UPLOAD_MAX_CHUNK_BYTES: z.coerce.number().int().min(65536).max(8388608).default(8388608),
 })
 
 const result = schema.safeParse(process.env)

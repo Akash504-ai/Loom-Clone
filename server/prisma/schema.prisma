@@ -92,6 +92,14 @@ model Recording {
   @@index([roomId])
 }
 
+enum UploadStatus {
+  PENDING
+  UPLOADING
+  COMPLETED
+  FAILED
+  CANCELLED
+}
+
 model RecordingTrack {
   id            String          @id @default(uuid())
   recordingId   String
@@ -106,6 +114,8 @@ model RecordingTrack {
 
   recording   Recording   @relation(fields: [recordingId], references: [id], onDelete: Cascade)
   participant Participant @relation(fields: [participantId], references: [id], onDelete: Cascade)
+
+  upload RecordingUpload?
 
   @@index([recordingId])
   @@index([participantId])
@@ -122,4 +132,44 @@ model RoomEvent {
   room Room @relation(fields: [roomId], references: [id], onDelete: Cascade)
 
   @@index([roomId, createdAt])
+}
+
+model RecordingUpload {
+  id             String       @id @default(uuid())
+  trackId        String       @unique
+  expectedBytes  BigInt
+  receivedBytes  BigInt       @default(0)
+  expectedChunks Int
+  status         UploadStatus @default(PENDING)
+  storageKey     String       @unique
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+  completedAt    DateTime?
+
+  track  RecordingTrack @relation(fields: [trackId], references: [id], onDelete: Cascade)
+  chunks UploadChunk[]
+
+  @@index([status, updatedAt])
+}
+
+model UploadChunk {
+  id        String   @id @default(uuid())
+  uploadId  String
+  sequence  Int
+  sizeBytes Int
+  checksum  String
+  createdAt DateTime @default(now())
+
+  upload RecordingUpload @relation(fields: [uploadId], references: [id], onDelete: Cascade)
+
+  @@unique([uploadId, sequence])
+}
+
+model RecordingConsent {
+  recordingId   String
+  participantId String
+  consentedAt   DateTime
+  createdAt     DateTime @default(now())
+
+  @@id([recordingId, participantId])
 }

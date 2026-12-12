@@ -48,9 +48,29 @@ export default function PWAUpdate() {
 
       {needRefresh && (
         <button
-          onClick={() => {
-            if (window.confirm('Have you finished all recordings and exports? Updating reloads the application.')) {
-              void updateServiceWorker(true)
+          onClick={async () => {
+            try {
+              if (!navigator.locks) {
+                window.alert('Close your recording session before updating.')
+                return
+              }
+
+              const locks = await navigator.locks.query()
+
+              const recordingActive = locks.held?.some(
+                lock => lock.name?.startsWith('recly-podcast-track:'),
+              )
+
+              if (recordingActive) {
+                window.alert('Stop your active podcast recording before updating.')
+                return
+              }
+
+              if (window.confirm('Have you finished all recordings and exports? Updating reloads the application.')) {
+                await updateServiceWorker(true)
+              }
+            } catch (error) {
+              console.error(error)
             }
           }}
           className="recly-primary mt-4 px-4 py-2 text-xs"

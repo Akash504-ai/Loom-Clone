@@ -12,6 +12,8 @@ export interface SavedHostRoom {
 }
 
 export function saveSession(session: PodcastSession) {
+  saveTransferSession(session)
+
   sessionStorage.setItem(
     SESSION_KEY,
     JSON.stringify(session),
@@ -63,4 +65,47 @@ export function removeHostRoom(code: string) {
       getHostRooms().filter(room => room.code !== code),
     ),
   )
+}
+
+const TRANSFER_SESSION_KEY = 'recly-podcast-transfer-sessions'
+
+export function saveTransferSession(session: PodcastSession) {
+  const sessions = getTransferSessions()
+
+  sessions[session.room.id + ':' + session.participant.id] = {
+    room: session.room,
+    participant: session.participant,
+    token: session.token,
+  }
+
+  sessionStorage.setItem(
+    TRANSFER_SESSION_KEY,
+    JSON.stringify(sessions),
+  )
+}
+
+function getTransferSessions(): Record<string, PodcastSession> {
+  try {
+    return JSON.parse(
+      sessionStorage.getItem(TRANSFER_SESSION_KEY) || '{}',
+    )
+  } catch {
+    return {}
+  }
+}
+
+export function getTransferSession(
+  roomId: string,
+  participantId: string,
+) {
+  const current = getSession()
+
+  if (
+    current?.room.id === roomId &&
+    current.participant.id === participantId
+  ) {
+    return current
+  }
+
+  return getTransferSessions()[roomId + ':' + participantId] ?? null
 }

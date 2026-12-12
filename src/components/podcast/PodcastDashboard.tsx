@@ -1,5 +1,9 @@
+import SharedRoomLibrary from './library/SharedRoomLibrary'
+
+import { recoverInterruptedRecordings } from '../../lib/podcast/recovery/recover'
+
 import PodcastLibrary from './library/PodcastLibrary'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import {
   Mic, Plus, CalendarDays, Clock, Users,
   ArrowUpRight, Link2, Trash2, Radio,
@@ -37,6 +41,24 @@ export default function PodcastDashboard() {
   const [rooms, setRooms] = useState(getHostRooms)
   const [busy, setBusy] = useState('')
   const [error, setError] = useState('')
+
+  const [recoveredCount, setRecoveredCount] = useState(0)
+
+  useEffect(() => {
+    let active = true
+
+    void recoverInterruptedRecordings()
+      .then(ids => {
+        if (active && ids.length) {
+          setRecoveredCount(ids.length)
+        }
+      })
+      .catch(console.error)
+
+    return () => {
+      active = false
+    }
+  }, [])
 
   function enter(next: PodcastSession) {
     saveSession(next)
@@ -265,6 +287,15 @@ export default function PodcastDashboard() {
           </div>
         )}
       </section>
+
+      {recoveredCount > 0 && (
+        <div role="status" className="rounded-xl bg-amber-500/10 p-4 text-sm text-amber-500">
+          Recovered {recoveredCount} interrupted recording(s).
+          Download and verify the recovered tracks below.
+        </div>
+      )}
+
+      <SharedRoomLibrary />
 
       <PodcastLibrary />
 

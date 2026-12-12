@@ -13,6 +13,19 @@ export const errorHandler: ErrorRequestHandler = (
     return
   }
 
+  if (
+    error &&
+    typeof error === 'object' &&
+    'type' in error &&
+    error.type === 'entity.too.large'
+  ) {
+    response.status(413).json({
+      error: 'Request exceeds maximum allowed size',
+      code: 'PAYLOAD_TOO_LARGE',
+    })
+    return
+  }
+
   if (error instanceof ZodError) {
     response.status(400).json({
       error: 'Invalid request',

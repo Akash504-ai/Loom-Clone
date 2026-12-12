@@ -1,3 +1,5 @@
+import { acquireRecordingLock } from '../recovery/lock'
+
 import {
   createTrack,
   appendChunk,
@@ -28,6 +30,7 @@ export class LocalRecordingEngine {
   private bytes = 0
   private pendingBytes = 0
   private failed = false
+  private releaseLock: (() => void) | null = null
 
   private onError: (message: string) => void
 
@@ -89,7 +92,15 @@ export class LocalRecordingEngine {
       chunkCount: 0,
     }
 
-    await createTrack(track)
+    this.releaseLock = await acquireRecordingLock(track.id)
+
+    try {
+      await createTrack(track)
+    } catch (error) {
+      this.releaseLock?.()
+      this.releaseLock = null
+      throw error
+    }
 
     this.track = track
     this.recorder = recorder
@@ -135,8 +146,14 @@ export class LocalRecordingEngine {
       recorder.start(2000)
     } catch (error) {
       this.failed = true
-      await finalizeTrack(track.id, 'FAILED')
-      this.recorder = null
+      try {
+        await finalizeTrack(track.id, 'FAILED')
+      } finally {
+        this.recorder = null
+        this.releaseLock?.()
+        this.releaseLock = null
+      }
+
       throw error
     }
 
@@ -205,6 +222,8 @@ export class LocalRecordingEngine {
       )
     } finally {
       this.recorder = null
+      this.releaseLock?.()
+      this.releaseLock = null
     }
   }
 }

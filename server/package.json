@@ -15,7 +15,8 @@
     "db:studio": "prisma studio",
     "test:rooms": "tsx tests/rooms.test.ts",
     "test:signaling": "tsx tests/signaling.test.ts",
-    "test:recording": "tsx tests/recording.test.ts"
+    "test:recording": "tsx tests/recording.test.ts",
+    "test:upload": "tsx tests/upload.test.ts"
   },
   "keywords": [],
   "author": "",

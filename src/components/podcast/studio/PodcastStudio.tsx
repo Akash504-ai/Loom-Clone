@@ -74,6 +74,7 @@ export default function PodcastStudio({ session, onLeave }: Props) {
     participantId: participant.id,
     participantName: participant.name,
     title: room.title,
+    durationMinutes: room.durationMinutes,
     stream: media.stream,
     allowed:
       live &&
@@ -376,7 +377,16 @@ export default function PodcastStudio({ session, onLeave }: Props) {
             </button>
           </div>
 
-          <RecordingControls
+          {recording.storageWarning && (
+              <p
+                role="status"
+                className="rounded-xl border border-amber-500/20 bg-amber-500/10 p-4 text-sm text-amber-500"
+              >
+                {recording.storageWarning}
+              </p>
+            )}
+
+            <RecordingControls
             host={host}
             live={live}
             recording={recordingActive}

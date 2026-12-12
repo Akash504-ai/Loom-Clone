@@ -1,3 +1,5 @@
+import TrackTransfer from '../transfer/TrackTransfer'
+
 import { useState } from 'react'
 import {
   Download,
@@ -160,6 +162,7 @@ export default function PodcastLibrary() {
                   <Trash2 size={16} />
                 </button>
               </div>
+              <TrackTransfer track={track} />
             </article>
           ))}
         </div>

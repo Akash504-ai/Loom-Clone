@@ -14,6 +14,8 @@ import {
 import { errorHandler } from './middleware/errorHandler.js'
 import { roomRouter } from './routes/room.routes.js'
 import { iceRouter } from './routes/ice.routes.js'
+import { uploadRouter } from './routes/uploads/upload.routes.js'
+import { trackRouter } from './routes/uploads/track.routes.js'
 import { registerSignaling, synchronizeRoom } from './socket/signaling.js'
 import { expireRooms } from './services/room.service.js'
 
@@ -26,13 +28,15 @@ app.use(helmet())
 
 app.use(cors({
   origin: env.CLIENT_URL,
-  methods: ['GET', 'POST', 'PATCH', 'DELETE'],
-  allowedHeaders: ['Content-Type', 'Authorization'],
+  methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'],
+  allowedHeaders: ['Content-Type', 'Authorization', 'X-Chunk-Checksum'],
+  exposedHeaders: ['Content-Disposition', 'Content-Length'],
 }))
 
 app.use(express.json({ limit: '64kb' }))
 
 app.use('/api', rateLimit({
+  skip: request => request.path.startsWith('/uploads/'),
   windowMs: 60_000,
   limit: 120,
   standardHeaders: 'draft-7',
@@ -78,6 +82,8 @@ app.get('/ready', async (_request, response) => {
 const stopSignaling = registerSignaling(io)
 
 app.use('/api/ice', iceRouter)
+app.use('/api/uploads', uploadRouter)
+app.use('/api/tracks', trackRouter)
 
 app.use('/api/rooms', (req, res, next) => {
   if (req.method !== 'GET') {

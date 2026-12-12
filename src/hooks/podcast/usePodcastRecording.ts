@@ -1,7 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 
 import { LocalRecordingEngine } from '../../lib/podcast/recording/engine'
-import { requestPersistentStorage } from '../../lib/podcast/storage/database'
+import { getStorageEstimate } from '../../lib/podcast/storage/database'
+import {
+  prepareRecordingStorage,
+  estimateAvailableMinutes,
+  SAFETY_BUFFER,
+} from '../../lib/podcast/storage/quota'
 
 import type { PodcastRecording } from '../../types/podcast/recording'
 
@@ -13,6 +18,7 @@ interface Options {
   title: string
   stream: MediaStream | null
   allowed: boolean
+  durationMinutes: number
 }
 
 export function usePodcastRecording({
@@ -23,6 +29,7 @@ export function usePodcastRecording({
   title,
   stream,
   allowed,
+  durationMinutes,
 }: Options) {
   const engineRef = useRef<LocalRecordingEngine | null>(null)
   const queueRef = useRef<Promise<void>>(Promise.resolve())
@@ -32,6 +39,7 @@ export function usePodcastRecording({
   const [durationMs, setDurationMs] = useState(0)
   const [sizeBytes, setSizeBytes] = useState(0)
   const [error, setError] = useState('')
+  const [storageWarning, setStorageWarning] = useState('')
 
   const recordingId = recording?.id
 
@@ -66,6 +74,10 @@ export function usePodcastRecording({
       if (cancelled) return
 
       if (!recordingId || !allowed || !stream) {
+        if (recordingId) {
+          blockedRef.current = recordingId
+        }
+
         const engine = engineRef.current
 
         if (engine) {
@@ -100,6 +112,17 @@ export function usePodcastRecording({
       engineRef.current = engine
 
       try {
+        const storage = await getStorageEstimate()
+
+        if (storage.available < SAFETY_BUFFER) {
+          throw new Error('Insufficient recording storage')
+        }
+
+        if (cancelled || blockedRef.current === recordingId) {
+          engineRef.current = null
+          return
+        }
+
         await engine.start({
           recordingId,
           roomId,
@@ -185,8 +208,52 @@ export function usePodcastRecording({
   }, [active, recordingId])
 
   const prepareStorage = useCallback(async () => {
-    return requestPersistentStorage().catch(() => false)
-  }, [])
+    if (!stream?.getTracks().some(track => track.readyState === 'live')) {
+      throw new Error('Enable your microphone or camera first')
+    }
+
+    const result = await prepareRecordingStorage(
+      durationMinutes,
+      Boolean(stream.getVideoTracks().length),
+    )
+
+    setStorageWarning(
+      result.sufficient
+        ? ''
+        : 'Available storage supports approximately ' +
+          result.availableMinutes +
+          ' minutes of recording. Recording will stop if storage runs low.',
+    )
+
+    return result
+  }, [durationMinutes, stream])
+
+  useEffect(() => {
+    if (!active) return
+
+    const timer = window.setInterval(() => {
+      void getStorageEstimate().then(storage => {
+        const minutes = estimateAvailableMinutes(
+          storage.available,
+          Boolean(stream?.getVideoTracks().length),
+        )
+
+        setStorageWarning(
+          minutes <= 10
+            ? 'Low storage: approximately ' + minutes +
+              ' minutes of recording remaining.'
+            : '',
+        )
+
+        if (storage.available < SAFETY_BUFFER) {
+          setError('Storage is running low. Local recording stopped.')
+          void stop('INTERRUPTED').catch(console.error)
+        }
+      }).catch(console.error)
+    }, 10000)
+
+    return () => window.clearInterval(timer)
+  }, [active, stop, stream])
 
   return {
     active,
@@ -195,5 +262,6 @@ export function usePodcastRecording({
     error,
     stop,
     prepareStorage,
+    storageWarning,
   }
 }

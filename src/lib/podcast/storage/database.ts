@@ -1,3 +1,5 @@
+import { acquireRecordingLock } from '../recovery/lock'
+
 import { openDB, type DBSchema } from 'idb'
 
 import type {
@@ -168,7 +170,7 @@ export async function getTrackBlob(id: string) {
   )
 }
 
-export async function deleteTrack(id: string) {
+async function deleteTrackInternal(id: string) {
   const db = await database
 
   const tx = db.transaction(
@@ -199,6 +201,16 @@ export async function deleteTrack(id: string) {
   notify()
 }
 
+export async function deleteTrack(id: string) {
+  const release = await acquireRecordingLock(id)
+
+  try {
+    await deleteTrackInternal(id)
+  } finally {
+    release()
+  }
+}
+
 export async function getStorageEstimate() {
   const estimate = await navigator.storage.estimate()
 
@@ -216,4 +228,13 @@ export async function requestPersistentStorage() {
   if (!navigator.storage.persist) return false
 
   return navigator.storage.persist()
+}
+
+export async function getRecordingChunk(
+  trackId: string,
+  sequence: number,
+) {
+  const db = await database
+
+  return db.get('chunks', [trackId, sequence])
 }
