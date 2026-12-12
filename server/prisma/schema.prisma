@@ -173,3 +173,34 @@ model RecordingConsent {
 
   @@id([recordingId, participantId])
 }
+
+enum PodcastExportStatus {
+  QUEUED
+  PREPARING
+  PROCESSING
+  COMPLETED
+  FAILED
+  CANCELLED
+}
+
+model PodcastExport {
+  id            String              @id @default(uuid())
+  roomId        String
+  recordingId   String
+  participantId String
+  status        PodcastExportStatus @default(QUEUED)
+  settings      Json
+  progress      Int                 @default(0)
+  outputKey     String?             @unique
+  sizeBytes     BigInt              @default(0)
+  durationMs    Int                 @default(0)
+  error         String?
+  createdAt     DateTime            @default(now())
+  updatedAt     DateTime            @updatedAt
+  startedAt     DateTime?
+  completedAt   DateTime?
+
+  @@index([roomId, createdAt])
+  @@index([recordingId])
+  @@index([status, createdAt])
+}

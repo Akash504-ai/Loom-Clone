@@ -19,6 +19,12 @@ const schema = z.object({
   TURN_USERNAME: z.string().optional(),
   TURN_CREDENTIAL: z.string().optional(),
 
+  FFMPEG_PATH: z.string().min(1).default('ffmpeg'),
+  FFPROBE_PATH: z.string().min(1).default('ffprobe'),
+  EXPORT_MAX_CONCURRENT: z.coerce.number().int().min(1).max(4).default(1),
+  EXPORT_TIMEOUT_MS: z.coerce.number().int().positive().default(43200000),
+  EXPORT_RETENTION_HOURS: z.coerce.number().int().positive().default(24),
+
   UPLOAD_STORAGE_DIR: z.string().min(1).default('./storage'),
   UPLOAD_MAX_TRACK_BYTES: z.coerce.number().int().positive().default(8589934592),
   UPLOAD_MAX_CHUNK_BYTES: z.coerce.number().int().min(65536).max(8388608).default(8388608),

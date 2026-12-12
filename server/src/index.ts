@@ -18,6 +18,8 @@ import { uploadRouter } from './routes/uploads/upload.routes.js'
 import { trackRouter } from './routes/uploads/track.routes.js'
 import { registerSignaling, synchronizeRoom } from './socket/signaling.js'
 import { expireRooms } from './services/room.service.js'
+import { exportRouter } from './routes/export/export.routes.js'
+import { startExportWorker } from './services/export/worker.js'
 
 const app = express()
 const httpServer = createServer(app)
@@ -84,6 +86,7 @@ const stopSignaling = registerSignaling(io)
 app.use('/api/ice', iceRouter)
 app.use('/api/uploads', uploadRouter)
 app.use('/api/tracks', trackRouter)
+app.use('/api/exports', exportRouter)
 
 app.use('/api/rooms', (req, res, next) => {
   if (req.method !== 'GET') {
@@ -135,6 +138,7 @@ const expirationTimer = setInterval(async () => {
 expirationTimer.unref()
 
 let shuttingDown = false
+let stopExportWorker: (() => Promise<void>) | undefined
 
 async function shutdown(signal: string) {
   if (shuttingDown) return
@@ -149,6 +153,7 @@ async function shutdown(signal: string) {
 
   io.close(async () => {
     try {
+      await stopExportWorker?.()
       await disconnectDatabase()
       clearTimeout(timeout)
       process.exit(0)
@@ -163,6 +168,8 @@ process.on('SIGTERM', () => void shutdown('SIGTERM'))
 
 async function main() {
   await connectDatabase()
+
+  stopExportWorker = await startExportWorker()
 
   httpServer.listen(env.PORT, '0.0.0.0', () => {
     console.log(`[Server] Recly Podcast Studio v2.0.0`)
