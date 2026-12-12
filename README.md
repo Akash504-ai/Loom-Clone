@@ -1,376 +1,101 @@
-﻿# Recly
+<p align="center">
+  <img alt="Recly - Record locally. Create together." src="./docs/assets/banner.svg" width="820" />
+</p>
 
-A local-first screen recording and collaborative podcast platform built for creators, developers, and remote teams.
+<p align="center">
+  <a href="https://github.com/Akash504-ai/Loom-Clone/releases"><img alt="Version" src="https://img.shields.io/badge/version-2.0.0--beta.1-18181b?style=flat-square" /></a>
+  <a href="https://github.com/Akash504-ai/Loom-Clone/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/Akash504-ai/Loom-Clone?style=flat-square&color=18181b" /></a>
+  <a href="https://recly-psi.vercel.app"><img alt="Live demo" src="https://img.shields.io/badge/demo-live-ef4444?style=flat-square" /></a>
+  <a href="https://x.com/akashsantra999"><img alt="Follow on X" src="https://img.shields.io/badge/follow-@akashsantra999-18181b?style=flat-square&logo=x" /></a>
+</p>
 
-Recly combines browser-based screen recording with a multi-participant podcast studio, individual media tracks, resumable uploads, and a multi-track video editor.
+<p align="center">
+  <a href="https://recly-psi.vercel.app"><strong>Live Demo</strong></a> &middot;
+  <a href="./FEATURES.md"><strong>Documentation</strong></a> &middot;
+  <a href="./ROADMAP.md"><strong>Roadmap</strong></a>
+</p>
 
-## Features
+Recly is a local-first screen recorder and collaborative podcast studio for the web. Record your screen, bring people into a room, capture individual audio and video tracks, and turn them into a single edited video.
 
-### Screen Recorder
+No desktop application. No installation required. Your original recordings stay on your device until you choose to share them.
 
-- Screen and window recording
-- Microphone and webcam capture
-- Local recording library
-- Video trimming
-- MP4 and WebM export
-- Offline support
-- Installable Progressive Web App
-- Local-first recording storage
+- Screen, microphone and webcam recording with offline support
+- Instant and scheduled podcast rooms for up to four participants
+- Real-time audio and video powered by WebRTC
+- Individual participant recordings with local crash recovery
+- Resumable media uploads with SHA-256 integrity verification
+- Multi-track editor with trimming, track offsets and audio controls
+- Grid, side-by-side and speaker layouts with 720p and 1080p MP4 exports
+- Persistent background export jobs powered by FFmpeg
 
-### Podcast Studio
+## Try it
 
-- Instant and scheduled podcast rooms
-- Support for up to four participants
-- Configurable room durations from one to four hours
-- Shareable invitation links
-- Waiting room and participant management
-- Real-time audio and video communication
-- Microphone and camera selection
-- In-room chat
-- Recording consent management
-- Individual participant recordings
-- Chunk-based local media storage
-- Interrupted recording recovery
-- Resumable track uploads
-- Upload progress tracking
-- Shared recording library
-- Host session recovery
+The screen recorder is available at **[recly-psi.vercel.app](https://recly-psi.vercel.app)**.
 
-### Podcast Editor
+The podcast studio is available on the [`feat/v2-podcast-studio`](https://github.com/Akash504-ai/Loom-Clone/tree/feat/v2-podcast-studio) branch and can be run locally.
 
-- Multi-track video preview
-- Timeline playback and seeking
-- Video trimming
-- Individual participant selection
-- Track offset adjustment
-- Individual volume and mute controls
-- Grid, side-by-side and speaker layouts
-- Fit and fill video modes
-- 720p and 1080p exports
-- Configurable export quality
-- Combined MP4 generation
-- Background export processing
-- Export progress tracking
-- Export cancellation
-- Individual original track downloads
+## How it works
 
-## Technology Stack
+Each participant records their own media locally while communicating through WebRTC. Original tracks are stored incrementally in IndexedDB and can be shared with the host through resumable uploads.
 
-| Layer | Technologies |
-| --- | --- |
-| Frontend | React, TypeScript, Vite |
-| Styling | Tailwind CSS, Framer Motion, Lucide |
-| Backend | Node.js, Express |
-| Real-time Communication | WebRTC, Socket.IO |
-| Database | PostgreSQL |
-| ORM | Prisma |
-| Local Storage | IndexedDB |
-| Media Capture | MediaRecorder API, MediaDevices API |
-| Media Processing | FFmpeg, FFprobe, FFmpeg.wasm |
-| Authentication | JWT, Host Recovery Credentials |
-| Validation | Zod |
-| Infrastructure | Docker, Docker Compose |
-| Testing | Vitest, Playwright, Integration Tests |
-| Deployment | Vercel |
-| Offline Support | Service Workers, Workbox, PWA |
+The host can preview, trim, align and combine the available tracks. A background FFmpeg worker generates the final MP4 without modifying the original recordings.
 
-## System Architecture
+## Built with
 
-```mermaid
-flowchart TD
-    A[Host Browser]
-    B[Guest Browsers]
-    C[React Frontend]
-    D[Express API]
-    E[Socket.IO Signaling]
-    F[(PostgreSQL)]
-    G[(Browser IndexedDB)]
-    H[Resumable Upload Service]
-    I[(Server Media Storage)]
-    J[Persistent Export Queue]
-    K[FFmpeg Export Worker]
-    L[Combined MP4]
+React, TypeScript, Vite, Tailwind CSS, Node.js, Express, WebRTC, Socket.IO, PostgreSQL, Prisma, IndexedDB, FFmpeg and Docker.
 
-    A <-->|WebRTC Media| B
-    A --> C
-    B --> C
-    C <-->|Room Events and Signaling| E
-    C <-->|REST API| D
-    D --> F
-    E --> F
-    C -->|Local Media Chunks| G
-    G -->|Explicit Track Sharing| H
-    H --> I
-    H --> F
-    D --> J
-    J --> F
-    J --> K
-    I --> K
-    K --> L
-    L -->|Authenticated Download| C
-```
+## Quick start
 
-## Recording Pipeline
-
-```mermaid
-flowchart LR
-    A[Media Capture] --> B[MediaRecorder]
-    B --> C[Recording Chunks]
-    C --> D[IndexedDB]
-    D --> E[Resumable Upload]
-    E --> F[Checksum Verification]
-    F --> G[Server Storage]
-    G --> H[Multi-track Editor]
-    H --> I[Export Job]
-    I --> J[FFmpeg Processing]
-    J --> K[Combined MP4]
-```
-
-Each participant records their own media locally. The recording does not depend entirely on the quality of the remote WebRTC connection.
-
-Original tracks are stored in the browser and shared explicitly by participants. Uploaded tracks are verified using SHA-256 checksums before becoming available for editing and export.
-
-The host can combine the available participant tracks into a single MP4 while preserving the original recordings.
-
-## Engineering Decisions
-
-### Local-first recording
-
-Media is captured and stored on the participant's device before being transferred to the backend. This reduces dependence on continuous network connectivity during recording.
-
-### Peer-to-peer communication
-
-WebRTC provides real-time audio and video communication. Socket.IO handles signaling, room events, participant state and chat.
-
-### Chunk-based storage
-
-Recording data is written incrementally to IndexedDB instead of keeping an entire podcast recording in browser memory.
-
-### Resumable uploads
-
-Media is transferred in smaller parts with checksum verification, retry handling and upload progress tracking.
-
-### Persistent export jobs
-
-Video exports are represented as persistent database jobs. A background worker prepares the original tracks and uses native FFmpeg to generate the final video.
-
-### Recording recovery
-
-Browser Web Locks and persistent recording metadata help detect and recover interrupted local recordings.
-
-### Privacy
-
-Participants must provide recording consent. Original podcast tracks are not automatically uploaded to the backend.
-
-## Getting Started
-
-### Prerequisites
-
-- Node.js 24 or newer
-- npm
-- Docker Desktop
-- Docker Compose
-- FFmpeg and FFprobe available in PATH
-- A modern Chromium-based browser
-
-### Clone the repository
+Requires Node.js 24+, Docker, FFmpeg and FFprobe.
 
 ```bash
 git clone https://github.com/Akash504-ai/Loom-Clone.git
 cd Loom-Clone
 git checkout feat/v2-podcast-studio
-```
 
-### Install dependencies
-
-```bash
 npm install
-cd server
-npm install
-cd ..
-```
+cd server && npm install && cd ..
 
-### Start PostgreSQL
-
-```bash
 docker compose up -d --wait
 ```
 
-### Frontend environment
+Configure the frontend and backend environment variables using the [setup guide](./FEATURES.md#getting-started).
 
-Create `.env.local` in the project root:
-
-```env
-VITE_PODCAST_API_URL=http://localhost:4000
-```
-
-### Backend environment
-
-Create `server/.env`:
-
-```env
-NODE_ENV=development
-PORT=4000
-CLIENT_URL=http://localhost:5173
-DATABASE_URL=postgresql://recly:recly_local_dev@127.0.0.1:5435/recly?schema=public
-JWT_SECRET=replace-with-a-random-secret
-MAX_ROOM_PARTICIPANTS=4
-STUN_URL=stun:stun.l.google.com:19302
-UPLOAD_STORAGE_DIR=./storage
-FFMPEG_PATH=ffmpeg
-FFPROBE_PATH=ffprobe
-EXPORT_MAX_CONCURRENT=1
-EXPORT_RETENTION_HOURS=24
-```
-
-Generate a secure JWT secret:
-
-```bash
-node -e "console.log(require('node:crypto').randomBytes(64).toString('hex'))"
-```
-
-Replace the JWT_SECRET placeholder with the generated value.
-
-The database credentials above are intended only for local development.
-
-### Initialize the database
+Initialize the database and start the backend:
 
 ```bash
 cd server
 npx prisma generate
 npx prisma migrate deploy
+npm run dev
 ```
 
-### Start the backend
+Start the frontend in another terminal:
 
 ```bash
 npm run dev
 ```
 
-### Start the frontend
+Open **http://localhost:5173**.
 
-Open another terminal from the project root:
+## Documentation
 
-```bash
-npm run dev
-```
+- [Features](./FEATURES.md#features) - Complete product capabilities
+- [Architecture](./FEATURES.md#system-architecture) - System design and component interactions
+- [Recording pipeline](./FEATURES.md#recording-pipeline) - Media capture, storage and processing
+- [Engineering decisions](./FEATURES.md#engineering-decisions) - Technical implementation choices
+- [Local setup](./FEATURES.md#getting-started) - Environment configuration and installation
+- [Testing](./FEATURES.md#testing) - Automated and manual validation
+- [Roadmap](./ROADMAP.md) - Future features, infrastructure and scaling
 
-### Local services
+## Status
 
-| Service | Address |
-| --- | --- |
-| Frontend | http://localhost:5173 |
-| Backend | http://localhost:4000 |
-| Health Check | http://localhost:4000/health |
-| Readiness Check | http://localhost:4000/ready |
-| PostgreSQL | localhost:5435 |
+The screen recorder is deployed publicly. The podcast studio is a locally tested beta with working multi-participant recording, track sharing, editing and combined video export.
 
-## Project Structure
-
-```text
-Recly/
-├── src/
-│   ├── components/
-│   │   └── podcast/
-│   │       ├── studio/
-│   │       ├── library/
-│   │       └── editor/
-│   ├── hooks/
-│   │   └── podcast/
-│   ├── lib/
-│   │   └── podcast/
-│   │       ├── recording/
-│   │       ├── storage/
-│   │       ├── recovery/
-│   │       ├── transfer/
-│   │       └── editor/
-│   └── types/
-├── server/
-│   ├── prisma/
-│   ├── src/
-│   │   ├── config/
-│   │   ├── middleware/
-│   │   ├── routes/
-│   │   ├── services/
-│   │   │   ├── recording/
-│   │   │   ├── storage/
-│   │   │   └── export/
-│   │   ├── socket/
-│   │   └── types/
-│   └── tests/
-├── tests/
-├── compose.yaml
-├── README.md
-└── ROADMAP.md
-```
-
-## Testing
-
-Frontend:
-
-```bash
-npm run lint
-npm run test
-npm run build
-npm run test:e2e
-```
-
-Backend:
-
-```bash
-cd server
-
-npm run typecheck
-npm run build
-
-npm run test:rooms
-npm run test:signaling
-npm run test:recording
-npm run test:upload
-npm run test:export-layout
-npm run test:export-media
-npm run test:preview-range
-npm run test:export-api
-```
-
-Backend integration tests require a running PostgreSQL instance. Media export tests require FFmpeg and FFprobe. Some export API tests require existing uploaded test recordings.
-
-Use a dedicated local test database, not a production database.
-
-### Validation
-
-During development, the project passed 189 automated checks across frontend utilities, room management, signaling, recording, uploads and media exports.
-
-The combined podcast editor was also manually verified for:
-
-- Multi-participant video playback
-- Side-by-side video layout
-- Combined audio playback
-- Timeline seeking
-- Video trimming
-- Volume and mute controls
-- Combined MP4 generation and playback
-
-## Project Status
-
-| Version | Status |
-| --- | --- |
-| v1.0.0 - Screen Recorder | Deployed |
-| v2.0.0 - Podcast Studio | Local development and testing |
-
-The core podcast recording, track sharing, editing and export workflows have been implemented and tested locally.
-
-Production deployment, cross-network TURN infrastructure, guest session recovery, precise track synchronization and extended recording stress tests remain future work.
-
-## Roadmap
-
-See [ROADMAP.md](ROADMAP.md) for future features, architectural improvements, security hardening and scaling strategies.
+Production deployment, extended recording stress tests and additional reliability improvements are documented in the [roadmap](./ROADMAP.md).
 
 ## Author
 
-Akash Santra
+Built by [Akash Santra](https://github.com/Akash504-ai).
 
-- GitHub: https://github.com/Akash504-ai
-- Portfolio: https://akashsantra.vercel.app
-- LinkedIn: https://www.linkedin.com/in/akashsantra/
-- X: https://x.com/akashsantra999
+[Portfolio](https://akashsantra.vercel.app) &middot; [LinkedIn](https://www.linkedin.com/in/akashsantra/) &middot; [X](https://x.com/akashsantra999)
